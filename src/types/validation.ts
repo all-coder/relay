@@ -32,12 +32,12 @@ export function validSnapshot(value: unknown): value is Snapshot {
   if (!object(value)) return false;
   const s = value as Snapshot;
   if (s.schema !== 1 || !object(s.identity) || !text(s.identity.id) || !text(s.identity.alias) || !text(s.identity.neighbourhoodId) || typeof s.identity.onboarded !== 'boolean') return false;
-  if (!object(s.preferences) || !['mock','ble','websocket'].includes(s.preferences.transport)) return false;
+  if (!object(s.preferences) || !['mock','ble','websocket'].includes(s.preferences.transport) || (s.preferences.relayEndpoint !== undefined && (typeof s.preferences.relayEndpoint !== 'string' || s.preferences.relayEndpoint.length > 200))) return false;
   if (![s.preferences.sound, s.preferences.vibration, s.preferences.shareLocation, s.preferences.notifications, s.preferences.lowPower].every(v => typeof v === 'boolean')) return false;
   return Array.isArray(s.records) && s.records.every(validRecord) && Array.isArray(s.peers) && s.peers.every(validPeer)
     && Array.isArray(s.landmarks) && s.landmarks.every(l => object(l) && text(l.id) && text(l.name) && text(l.neighbourhoodId) && validLocation(l.coordinates))
     && Array.isArray(s.neighbourhoods) && s.neighbourhoods.every(n => object(n) && text(n.id) && text(n.name))
     && Array.isArray(s.events) && s.events.every(e => object(e) && text(e.id) && text(e.text) && Number.isFinite(e.at) && Array.isArray(e.nodeIds) && e.nodeIds.every(text))
-    && Array.isArray(s.outbox) && s.outbox.every(m => object(m) && text(m.id) && text(m.senderId) && m.type === 'record' && Number.isFinite(m.createdAt) && validRecord(m.payload))
+    && Array.isArray(s.outbox) && s.outbox.every(m => object(m) && text(m.id) && text(m.senderId) && m.type === 'record' && Number.isFinite(m.createdAt) && (m.hopCount === undefined || (typeof m.hopCount === 'number' && Number.isInteger(m.hopCount) && m.hopCount >= 0 && m.hopCount <= 32)) && validRecord(m.payload))
     && Array.isArray(s.seenMessages) && s.seenMessages.every(text) && text(s.demoRevision) && text(s.demoSession);
 }

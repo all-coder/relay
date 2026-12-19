@@ -19,7 +19,7 @@ function Shell() {
   const [foreground, setForeground] = useState(true);
   const active = data.records.find(r => r.kind === 'sos' && r.ownerId === data.identity.id && !['RESOLVED','CANCELLED','EXPIRED'].includes(r.status));
   useEffect(() => { if (!data.identity.onboarded && segments[0] !== 'onboarding') router.replace('/onboarding'); }, [data.identity.onboarded, segments]);
-  useEffect(() => { void selectTransport().catch(error => useApp.getState().notify(String(error))); }, [data.preferences.transport]);
+  useEffect(() => { void selectTransport().catch(error => useApp.getState().notify(String(error))); }, [data.preferences.transport, data.preferences.relayEndpoint]);
   useEffect(() => () => { void shutdownMesh(); }, []);
   useEffect(() => {
     const suspend = () => { stopAllAudio(); stopAllVibrations(); stopLocationTracking(); void stopSearch(); };

@@ -6,8 +6,10 @@ import { validRecord } from '@/types/validation';
 import type { MeshStatus, MeshTransport, SignalData } from './interface';
 import { MockTransport } from './transports/mock';
 import { unavailableTransport } from './transports/unavailable';
+import { WebSocketTransport } from './transports/websocket';
 import { incomingFeedback, vibrateConfirmation } from '@/services/feedback';
 import { showLocalNotification } from '@/services/notifications';
+import { Platform } from 'react-native';
 export const mockTransport = new MockTransport();
 export const useMesh = create<{ status: MeshStatus | null; signal: SignalData | null }>(() => ({ status: null, signal: null }));
 let transport: MeshTransport = mockTransport;
@@ -26,7 +28,13 @@ export function selectTransport(mode = data().preferences.transport): Promise<vo
 }
 async function applyTransport(mode: 'mock' | 'ble' | 'websocket'): Promise<void> {
   subscriptions.forEach(off => off()); subscriptions = []; await transport.stop(); useMesh.setState({ signal: null });
-  transport = mode === 'mock' ? mockTransport : unavailableTransport(mode);
+  const identity = data().identity;
+  const endpoint = data().preferences.relayEndpoint?.trim()
+    || (Platform.OS === 'android' ? 'ws://10.0.2.2:8787' : 'ws://localhost:8787');
+  const bleReason = mode === 'ble' ? (await unavailableTransport('ble').getStatus()).reason : undefined;
+  transport = mode === 'mock'
+    ? mockTransport
+    : new WebSocketTransport(endpoint, identity, bleReason ? `${bleReason}; using the configured WebSocket fallback.` : undefined);
   subscriptions = [
     transport.onStatusChanged(status => {
       const wasConnected = useMesh.getState().status?.connected;
@@ -61,13 +69,14 @@ export async function flushOutbox(): Promise<void> {
   try {
     if (!(await transport.getStatus()).connected) return;
     await save();
-    for (const queued of [...data().outbox]) {
+    const priority = { critical: 0, high: 1, normal: 2 };
+    for (const queued of [...data().outbox].sort((a, b) => priority[a.priority] - priority[b.priority] || a.createdAt - b.createdAt)) {
       if (queued.expiresAt && queued.expiresAt <= Date.now()) {
         await commit(s => ({ ...s, outbox: s.outbox.filter(m => m.id !== queued.id), records: s.records.map(r => r.id === queued.payload.id && !terminalStatuses.includes(r.status) ? { ...r, status: 'EXPIRED', delivery: 'UNCONFIRMED' } : r) })); continue;
       }
       try {
         await transport.broadcast(queued);
-        await commit(s => ({ ...s, records: s.records.map(r => r.id === queued.payload.id && r.version === queued.payload.version ? { ...r, delivery: 'TRANSMITTED' } : r) }));
+        await commit(s => ({ ...s, records: s.records.map(r => r.id === queued.payload.id && r.version === queued.payload.version && r.delivery !== 'ACKNOWLEDGED' ? { ...r, delivery: 'TRANSMITTED' } : r) }));
         await log(`${transport === mockTransport ? 'Simulated' : 'Local'} transmission accepted; remote delivery unconfirmed`, [queued.senderId]);
       } catch (error) { notice(error); break; }
     }
@@ -79,7 +88,7 @@ async function receiveAcknowledgement(messageId: string, peerId: string) {
   await log(`${transport === mockTransport ? 'Simulated transport' : 'Transport'} receipt; assistance not confirmed`, [peerId]); vibrateConfirmation();
 }
 export async function receiveMessage(message: MeshMessage) {
-  if (!message || typeof message.id !== 'string' || typeof message.senderId !== 'string' || message.type !== 'record' || !Number.isFinite(message.createdAt) || JSON.stringify(message).length > 65536 || !validRecord(message.payload)) throw new Error('Invalid or oversized incoming record.');
+  if (!message || typeof message.id !== 'string' || typeof message.senderId !== 'string' || message.type !== 'record' || !Number.isFinite(message.createdAt) || (message.hopCount !== undefined && (!Number.isInteger(message.hopCount) || message.hopCount < 0 || message.hopCount > 32)) || JSON.stringify(message).length > 65536 || !validRecord(message.payload)) throw new Error('Invalid or oversized incoming record.');
   if (data().seenMessages.includes(message.id)) { await transport.acknowledge(message.id); return; }
   if (message.expiresAt && message.expiresAt < Date.now()) return;
   const record = message.payload;
@@ -91,9 +100,15 @@ export async function receiveMessage(message: MeshMessage) {
     if (record.kind !== previous.kind || record.ownerId !== previous.ownerId || stale || (terminalStatuses.includes(previous.status) && !terminalStatuses.includes(record.status))) { await transport.acknowledge(message.id); return; }
   }
   await commit(s => ({ ...s, seenMessages: [...s.seenMessages, message.id].slice(-1000), records: [{ ...record, demo: previous?.demo ?? transport === mockTransport, delivery: 'UNCONFIRMED' }, ...s.records.filter(r => r.id !== record.id)] }));
-  await log('Incoming record applied locally', [message.senderId]);
+  await log(`Incoming record applied locally${message.hopCount ? ` after ${message.hopCount} network hop${message.hopCount === 1 ? '' : 's'}` : ''}`, [message.senderId]);
   if (!previous && (record.kind === 'sos' || record.kind === 'hazard')) {
-    incomingFeedback(record.kind); void showLocalNotification(record.title, transport === mockTransport ? 'Local simulated community alert.' : 'Community alert received locally.');
+    incomingFeedback(record.kind);
+    const detail = transport === mockTransport
+      ? 'Local simulated community alert.'
+      : (await transport.getStatus()).mode === 'websocket'
+        ? 'Received through the local WebSocket simulation.'
+        : 'Community alert received locally.';
+    void showLocalNotification(record.title, detail);
   }
   await transport.acknowledge(message.id);
 }

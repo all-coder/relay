@@ -1,0 +1,12 @@
+{
+  "name": "relay-mesh-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ws": "8.23.4"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

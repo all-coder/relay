@@ -1,0 +1,83 @@
+services:
+  node-a:
+    build:
+      context: ./simulator
+      dockerfile: Dockerfile
+    environment:
+      MESH_NODE_ID: node-a
+      MESH_HOST: 0.0.0.0
+      MESH_PORT: "8787"
+      MESH_NEIGHBORS: "ws://node-b:8787"
+    ports:
+      - "127.0.0.1:8781:8787"
+    networks: [relay-mesh]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64
+    restart: unless-stopped
+
+  node-b:
+    build:
+      context: ./simulator
+      dockerfile: Dockerfile
+    environment:
+      MESH_NODE_ID: node-b
+      MESH_HOST: 0.0.0.0
+      MESH_PORT: "8787"
+      MESH_NEIGHBORS: "ws://node-c:8787"
+    ports:
+      - "127.0.0.1:8782:8787"
+    networks: [relay-mesh]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64
+    restart: unless-stopped
+
+  node-c:
+    build:
+      context: ./simulator
+      dockerfile: Dockerfile
+    environment:
+      MESH_NODE_ID: node-c
+      MESH_HOST: 0.0.0.0
+      MESH_PORT: "8787"
+      MESH_NEIGHBORS: "ws://node-d:8787"
+    ports:
+      - "127.0.0.1:8783:8787"
+    networks: [relay-mesh]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64
+    restart: unless-stopped
+
+  node-d:
+    build:
+      context: ./simulator
+      dockerfile: Dockerfile
+    environment:
+      MESH_NODE_ID: node-d
+      MESH_HOST: 0.0.0.0
+      MESH_PORT: "8787"
+    ports:
+      - "127.0.0.1:8784:8787"
+    networks: [relay-mesh]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 64
+    restart: unless-stopped
+
+networks:
+  relay-mesh:
+    driver: bridge

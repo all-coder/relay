@@ -2,11 +2,11 @@
 
 ## 1. Implementation Summary
 
-The existing Expo SDK 58 starter now has a mobile coordination frontend, local workflows, platform persistence and a replaceable mock transport. It was implemented in place, preserving dependencies, lockfile, existing setup instructions and Docker security settings. Expo Router screens are under `src/app/`; non-route code is outside that directory.
+The existing Expo SDK 58 starter now has a mobile coordination frontend, local workflows, platform persistence, a mock transport and a Docker-backed WebSocket node simulator. Expo Router screens are under `src/app/`; non-route code is outside that directory.
 
 The active interface uses `#000000`, `#0A0A0A`, white text, thin borders, system sans/monospace fonts and limited emergency/status colors. Web retains a centred maximum width of 480 px. Scrollable forms, keyboard handling, safe areas, wrapping controls and minimum 48 dp primary button targets address compact phones in source. SVG markers also have a textual selection alternative.
 
-**Evidence:** manual source review only. Nothing in this document asserts a successful app launch, compile, hardware measurement, browser interaction, storage round trip or real network delivery. No lint, typecheck, automated tests, builds, dev server, seed/clear/start scripts or browser automation were executed.
+**Evidence:** source review and a focused simulator integration test were added. Runtime execution is still pending because this environment has no Node/npm installation and the documented Docker context/daemon is unavailable. No claim is made about app compilation, device behavior, physical BLE, background operation or actual rescue delivery.
 
 ## 2. Completed Screens
 
@@ -85,6 +85,8 @@ The initial 5-message queue follows the fixture's `QUEUED` records: resource ind
 | `seed:demo` | `scripts/seed-demo.mjs` | Calls the central builder and atomically replaces generated fixture/config JSON |
 | `clear:demo` | `scripts/clear-demo.mjs` | Atomically writes disabled config with no fixture data |
 | `start:demo` | `scripts/start-demo.mjs` | Resolves the installed Expo CLI, seeds, then spawns Expo Web on port 8081 |
+| `start:mesh` | `simulator/node.mjs` | Starts one loopback-only WebSocket node on port 8787 |
+| `test:mesh` | `simulator/node.test.mjs` | Checks priority queue ordering and two-hop delivery with return receipts |
 
 ```bash
 docker --context rootless exec -it relay-dev npm run start:demo
@@ -97,13 +99,15 @@ Browser: **http://localhost:8081**.
 
 Stop any existing server before starting another on port 8081. After changing seed configuration, restart Expo and reload each browser/native client. A regular startup respects the most recently written configuration; it is not an implicit clear operation.
 
-The scripts use Node built-ins only. Startup reads the locally installed Expo package's `bin` metadata, checks that entry exists, seeds, inherits terminal output and forwards SIGINT/SIGTERM. Spawn/seeding failures produce a nonzero exit status. It invokes neither `npx` nor a custom server and does not download packages.
+Demo seeding/clearing/startup use Node built-ins only. The mesh node uses the pinned `ws` package. Expo startup reads the locally installed CLI metadata, checks that entry exists, seeds, inherits terminal output and forwards SIGINT/SIGTERM. Spawn/seeding failures produce a nonzero exit status. It invokes neither `npx` nor a custom server and does not download packages.
 
 The script cannot directly modify IndexedDB or app-private SQLite. `hydrate()` performs client-side insertion/removal. A stable scenario revision prevents repeated insertion and preserves existing edits, queue outcomes and user records across reloads. A separate explicit seed session chooses mock transport once per seed operation without making every app reload silently override a user's subsequent BLE selection.
 
 Clearing removes demo coordination records, demo peers, demo events and demo queue envelopes at the next client startup. Genuine records/preferences remain. A local copy of any fixture neighbourhood/landmark referenced by genuine records or identity is retained and promoted to non-demo provenance; its `simulated` coordinate label remains. To reset demo edits, clear and reload before seeding again. Production JS uses `__DEV__ && config.enabled`, so an enabled fixture file does not automatically seed a production app.
 
 None of these utilities was executed.
+
+The four-node Docker network is started separately with `docker compose up --build`. It binds host ports 8781–8784 to localhost and links four per-node WebSocket relays in a line. Each emulator selects its own port in Settings; Android emulators use `10.0.2.2`, while host browsers use `localhost`. Relay messages carry bounded hop counts, expiry and stable IDs; receipts travel back along the remembered reverse path. The simulator is unauthenticated, unencrypted, in-memory and strictly for a local demo.
 
 ## 6. Exposed Networking Interfaces
 
@@ -133,7 +137,7 @@ Subscriptions return `() => void`:
 | `onStatusChanged(callback)` | `MeshStatus` |
 | `onError(callback)` | `{ code, message }` |
 
-`MeshMessage`: stable ID, sender ID, optional recipient ID, type `record`, creation time, optional expiry, urgency priority and a serializable `CoordinationRecord` payload. The record's `ownerId` is distinct from the message's updating `senderId`. Existing record kind/owner cannot change through incoming updates.
+`MeshMessage`: stable ID, sender ID, optional recipient ID, type `record`, creation time, optional expiry, urgency priority, optional simulated `hopCount` and a serializable `CoordinationRecord` payload. The record's `ownerId` is distinct from the message's updating `senderId`. Existing record kind/owner cannot change through incoming updates.
 
 `src/mesh/index.ts` exports:
 
@@ -159,17 +163,17 @@ Incoming updates prefer a higher integer version; equal versions use the last hi
 6. Provide cleanup for every subscription, scan, native callback and stop operation. Map local queue acceptance and receipt semantics to this interface without treating broadcast resolution as remote delivery.
 7. Integrate the engine's persistent forwarding, expiry/retry, deduplication, packet framing, priority, permissions, background operation and security in the networking layer. The frontend outbox is not a replacement for that engine.
 
-Currently `unavailableTransport('ble')` in `src/mesh/transports/unavailable.ts` rejects initialize/start/send/discovery/scan operations. `getStatus()` reports `available: false`; outgoing frontend records stay queued. There is no automatic runtime fallback to mock when BLE is selected. A newly generated, explicitly requested demo seed is the separate exception described above.
+Currently `unavailableTransport('ble')` in `src/mesh/transports/unavailable.ts` reports `available: false`. Selecting BLE preferred therefore uses the configured WebSocket node and reports that fallback; it never silently switches to mock. If the node is unavailable, the device's persistent outbox remains queued for reconnect/manual retry.
 
 Physical Android integration needs a development build with the eventual native module/config plugins. Native directories were neither generated nor edited. No physical radio, range, RSSI, background or battery claim is supported by this work.
 
-## 8. WebSocket Integration Instructions
+## 8. WebSocket node simulator
 
-Implement the same contract in a future `src/mesh/transports/websocket.ts`, using the browser's built-in WebSocket where applicable. Replace the `websocket` selection in `applyTransport()`. Connection endpoint/configuration and framing are intentionally unspecified until the simulator developer supplies them.
+`src/mesh/transports/websocket.ts` implements the shared transport contract with the platform WebSocket API. The endpoint is saved per device in Settings; defaults are `ws://localhost:8787` on web/iOS simulator and `ws://10.0.2.2:8787` on Android emulator. It reconnects with bounded exponential delay, emits direct/indirect peer snapshots, acknowledges record receipts and explicitly reports proximity as unsupported.
 
-Translate incoming simulator envelopes, peer snapshots, synthetic direct-signal observations, receipts and connectivity into the defined callbacks. Return unsubscribe functions and tear down the socket on stop. Keep each simulated node's identity/storage independent; separate origins/profiles are needed to avoid sharing one client's IndexedDB.
+`simulator/node.mjs` runs as one independent node per process/container. `docker-compose.yml` creates four nodes in a line and exposes localhost-only ports 8781–8784. Nodes gossip peer presence, forward events to configured neighbors, deduplicate IDs, cap packet size/hops, expire cached messages and forward receipts back to the source device. The device remains the source of truth for its local records/outbox; received events are persisted by the app before the node receipt is sent. The Node service caches messages and pending link frames in memory only, so it is a demo transport, not a durable or secure production mesh.
 
-The current unavailable adapter reports `available: false` and rejects transmission. No socket client, server, Docker simulator, distributed routing, port allocation or backend was implemented. The installed `ws` package is not used by this frontend.
+The simulator integration test starts three isolated node processes and verifies an event reaches a device two relay hops away and its receipt returns to the origin. It has not been run in this environment.
 
 ## 9. GPS and Location Interfaces
 
@@ -267,8 +271,9 @@ The active app does not download fonts; Space Grotesk and JetBrains Mono were no
 
 ## 14. Known Limitations
 
-- All networking is local simulation; no actual device, rescue service or multihop network is contacted.
-- BLE and WebSocket are explicit unavailable adapters; no native engine or simulator exists.
+- WebSocket hop routing is simulated by independent local Docker nodes; it is not physical BLE or a decentralized radio mesh.
+- BLE scanning, advertising, native GATT transport, screen-off operation and RSSI are not implemented. Selecting BLE preferred uses the configured WebSocket node and identifies that fallback.
+- The simulator has no authentication/encryption, persistent node storage, robust membership service or production conflict policy; no rescue service is contacted.
 - No production authorization, membership, authenticated response, packet framing or synchronization protocol. Local owner controls are frontend workflow guards only.
 - Equal-author/equal-version conflicts are ignored; stronger engine-level conflict semantics and durable deduplication are pending.
 - Pending messages have reconnect/manual retry, not a background retry scheduler. There is no infinite delivery guarantee.
@@ -284,7 +289,7 @@ The active app does not download fonts; Space Grotesk and JetBrains Mono were no
 
 ## 15. Pending Implementation
 
-The networking teammate must supply BLE and optional WebSocket adapters, native permissions/module integration, engine queues, message validation/authorization policy, framing, relay evidence, discovery and background behavior. Production terminal conflict rules and membership/identity policies must be agreed before real deployments.
+The native BLE module, Android permissions/GATT behavior, packet framing and physical-device tests remain pending. For production, also add authenticated/encrypted transport, durable node queues, robust membership/recovery and agreed terminal conflict rules. Do not treat simulated relay receipts as confirmation of human assistance.
 
 A later authorized verification pass should exercise the web/native UI, type compatibility, lifecycle/disconnection/permission/storage failures, screen-reader access and mobile sizes. Native feedback and background features require physical-device validation. Offline web caching, genuine local map/landmark import, retention, recovery/export and production artwork are separate future work, not implemented placeholders presented as success.
 

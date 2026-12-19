@@ -48,6 +48,8 @@
     "seed:demo": "node scripts/seed-demo.mjs",
     "clear:demo": "node scripts/clear-demo.mjs",
     "start:demo": "node scripts/start-demo.mjs",
+    "start:mesh": "node simulator/node.mjs",
+    "test:mesh": "npm --prefix simulator test",
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",

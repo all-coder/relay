@@ -1,12 +1,12 @@
 # RELAY
 
-An Expo / React Native frontend for offline emergency and community coordination. Coordination records live on the device; the current transport is a local mock. No physical mesh or emergency service connection is implemented.
+An Expo / React Native app for offline emergency and community coordination. Coordination records live on each device. It includes a local mock and a Docker-backed WebSocket hop simulator; physical BLE and emergency-service connections are not implemented.
 
 ## Existing environment
 
 The project is already initialized. Use the existing `relay-dev` container in Docker context `rootless`, working directory `/app`, with this host directory mounted into it. Dependencies are in the persistent `relay-node-modules` volume; npm's cache is in `relay-npm-cache`. The host `node_modules` directory need not contain the installed container dependencies.
 
-Prerequisites: access to that running container and its existing Node 24/npm/dependencies, plus a browser. Do not repeat the historical setup commands in `commands.txt`. No new dependencies are needed for this frontend.
+Prerequisites: access to that running container and its existing Node 24/npm/dependencies, plus a browser. Do not repeat the historical setup commands in `commands.txt`. The simulator uses a separate pinned `ws` dependency in `simulator/`.
 
 Keep the existing safeguards: read-only container root filesystem, dropped capabilities, `no-new-privileges`, memory/process limits, persistent dependency/cache volumes, localhost-only port bindings, and `.npmrc` with `ignore-scripts=true`. These were not changed. Do not recreate the container, remove volumes, use privileged mode or enable lifecycle scripts for this work.
 
@@ -21,6 +21,33 @@ Open **http://localhost:8081**.
 This writes fictional fixtures and an explicit demo configuration, then launches the already-installed Expo CLI with `start --web --port 8081`. It never uses a dependency-downloading CLI command. Complete device onboarding on first use. Enable sound and location sharing in Settings if you want sensory feedback and simulated coordinates; both are off by default.
 
 To exercise a complete resource lifecycle: create a request, open Mesh's developer controls and choose **Simulate assistance offer on my request**, then return to its details to accept the responder, start delivery, and confirm delivery. Offers and receipts are separate states.
+
+## Network-port multi-hop demo
+
+The WebSocket transport is a development simulator, not BLE. Start the four isolated relay nodes from the project root:
+
+```bash
+docker compose up --build
+```
+
+The nodes form a line (`node-a` ↔ `node-b` ↔ `node-c` ↔ `node-d`) and publish localhost-only ports 8781–8784. Start the app as usual, then on each emulator open **Settings → Transport**, choose **WebSocket node**, enter `ws://10.0.2.2:8781` (use a different port for each emulator), and save. In a browser on the host use `ws://localhost:8781` through `ws://localhost:8784`. A received record shows its simulated hop count in Mesh Monitor. One device/app identity should connect to each node.
+
+For a single local relay node without Docker:
+
+```bash
+npm run start:mesh
+```
+
+Use `ws://localhost:8787` in a browser or `ws://10.0.2.2:8787` in an Android emulator. A device can also choose **BLE preferred · network fallback**; until a native BLE module is added this explicitly uses the configured WebSocket node. The WebSocket transport cannot provide RSSI/proximity data.
+
+These ports are intentionally bound to localhost for a development demo. The simulator has no authentication or encryption and is not suitable for real emergency data. Do not expose it to a public or untrusted network.
+
+Run the routing and priority-queue tests with:
+
+```bash
+npm ci --prefix simulator
+npm run test:mesh
+```
 
 ## Other commands
 
@@ -46,7 +73,7 @@ docker --context rootless exec relay-dev npm run clear:demo
 
 After seeding or clearing, **stop and restart Expo, then reload the browser or relaunch the native client**. Configuration is bundled at startup. Regular startup respects the last configuration; run `clear:demo` first for an empty, unseeded session. Stop the server with Ctrl+C before another startup to avoid a port conflict.
 
-Node scripts cannot access browser IndexedDB or a native app's private database. They write `src/data/demo/generated.json`. On the next client startup, the app inserts missing demo records or removes tagged demo records. Stable IDs prevent duplication; existing records are not reset on every refresh. Each explicit seed operation selects mock transport once on that client's next startup; selecting an unavailable transport afterward keeps it selected until another explicit seed operation or user change.
+Node scripts cannot access browser IndexedDB or a native app's private database. They write `src/data/demo/generated.json`. On the next client startup, the app inserts missing demo records or removes tagged demo records. Stable IDs prevent duplication; existing records are not reset on every refresh. Each explicit seed operation selects mock transport once on that client's next startup; a later user transport selection remains in place.
 
 Genuine user records and preferences survive cleanup. Local copies of neighbourhoods and landmarks referenced by genuine work are retained to avoid orphaning it. The default committed configuration disables demo data, and production JS ignores demo configuration even if a generated fixture was left enabled. Seeding again preserves existing demo edits; clear and reload before reseeding if you want fresh records.
 
@@ -82,9 +109,11 @@ Existing dependencies: Expo SDK 58, React Native, React Native Web, TypeScript, 
 | `src/services/` | Local workflows, GPS, feedback, battery and notifications |
 | `src/mesh/interface.ts` | Transport contract, capabilities and event types |
 | `src/mesh/index.ts` | Transport selection, outbox and incoming record application |
-| `src/mesh/transports/` | Functional mock and explicit unavailable BLE/WebSocket adapters |
+| `src/mesh/transports/` | Mock, WebSocket node client, and explicit native BLE boundary |
 | `src/data/demo/scenario.mjs` | Central fictional fixture builder |
 | `scripts/*-demo.mjs` | Seed, clear and single-command startup utilities |
+| `simulator/node.mjs` | Per-node WebSocket forwarding, deduplication, hop limits and receipt routing |
+| `docker-compose.yml` | Four isolated local relay nodes connected as a line |
 | `assets/audio/pulse.wav` | Locally synthesized short PCM tone |
 
 Unused starter components/assets remain outside the active navigation. Native launcher icons/favicon are still the starter assets; no external art or fonts were downloaded.
@@ -93,7 +122,9 @@ Unused starter components/assets remain outside the active navigation. Native la
 
 Mesh's developer controls appear only when demo mode is enabled. Connect/disconnect, inject an incoming SOS, vary peer availability, discover a peer, inject an assistance offer or simulate a pending receipt. Find People's demo controls vary direct synthetic RSSI. No real scan or inter-device connection occurs.
 
-Application services use `MeshTransport` rather than BLE or socket APIs. `broadcast()` success means local acceptance, not confirmed delivery. BLE and WebSocket selections explicitly report unavailable and preserve queued records. The native networking developer should implement this contract and replace the factory selection in `src/mesh/index.ts`. Do not put native BLE code in screens. See [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) for the complete handoff, events, persistence and function signatures.
+Application services use `MeshTransport` rather than BLE or socket APIs. `broadcast()` success means local acceptance, not confirmed delivery. WebSocket mode connects to one local simulator node; each node forwards to its configured neighbors with message-ID deduplication, a hop limit, expiry and acknowledgements routed back toward the origin. Devices persist their own records/outbox independently. This is a Docker-backed network simulation, not physical BLE or a decentralized radio mesh.
+
+BLE remains an explicit native integration boundary. **BLE preferred · network fallback** uses WebSocket until a native BLE transport is supplied; the app reports the actual active transport. No BLE scanning, advertising, RSSI or screen-off operation is implemented. Do not put native BLE code in screens. See [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) for the transport contract and limitations.
 
 ## Compatibility and limitations
 
@@ -101,8 +132,8 @@ Web uses IndexedDB and no native SQLite/notification imports. Browser battery is
 
 GPS is optional, bounded for one-shot lookups, and foreground-only for exploration. Demo GPS is explicitly simulated. The map is a schematic, with no basemap, terrain, online tiles, pathfinding or safety guarantees. There is no empty-state landmark editor; exploration needs known landmarks, supplied by the fixture in this phase. Notifications provide local visual alerts, with foreground sound/haptics handled by the feedback service.
 
-There is no BLE engine, WebSocket transport/server, multihop routing, background rescue alarm, push infrastructure or production synchronization/security protocol. Offline-first refers to device data and local operations; Expo Web's initial load still needs the development server, and no installable/offline-cached PWA is supplied. Use one active client per browser origin/storage profile; cross-tab merge/locking is not implemented.
+There is no BLE engine, background rescue alarm, push infrastructure or production synchronization/security protocol. The WebSocket simulator is local development infrastructure only; it is unauthenticated, unencrypted, in-memory and not suitable for production or real emergencies. Offline-first refers to device data and local operations; Expo Web's initial load still needs the development server, and no installable/offline-cached PWA is supplied. Use one active client per browser origin/storage profile; cross-tab merge/locking is not implemented.
 
-Source was manually reviewed. **No package installation, lint, typecheck, automated tests, app builds, seed/clear/start utilities, dev server or browser automation were executed for this implementation.** Runtime, native builds, layout, persistence and hardware behavior remain unverified.
+The WebSocket routing test is included but **was not run here**: this environment has no Node/npm installation, and its documented Docker context/daemon is unavailable. Lint, typecheck, app builds, demo server, container startup and browser automation were also not run. Runtime, native builds, layout, persistence and hardware behavior remain unverified.
 
-[BUILD_PLAN.md](BUILD_PLAN.md) is the wider product specification; [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) describes the actual frontend and pending work. This phase's restrictions exclude the networking simulator and runtime verification described in the wider plan.
+[BUILD_PLAN.md](BUILD_PLAN.md) is the wider product specification; [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) describes the actual frontend, simulator and pending native work.
