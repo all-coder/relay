@@ -1,0 +1,2201 @@
+{
+  "enabled": true,
+  "revision": "valley-v1",
+  "session": "2026-12-19T11:29:37.853Z",
+  "data": {
+    "neighbourhoods": [
+      {
+        "id": "demo-n0",
+        "name": "Upper Ridge",
+        "demo": true
+      },
+      {
+        "id": "demo-n1",
+        "name": "River Crossing",
+        "demo": true
+      },
+      {
+        "id": "demo-n2",
+        "name": "Pine Camp",
+        "demo": true
+      },
+      {
+        "id": "demo-n3",
+        "name": "East Valley",
+        "demo": true
+      },
+      {
+        "id": "demo-n4",
+        "name": "Base Village",
+        "demo": true
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "demo-l0",
+        "name": "Ridge post",
+        "neighbourhoodId": "demo-n0",
+        "coordinates": {
+          "latitude": 30.74,
+          "longitude": 79.49,
+          "altitude": 2100,
+          "accuracy": 18,
+          "timestamp": 1797679777853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-l1",
+        "name": "Footbridge",
+        "neighbourhoodId": "demo-n1",
+        "coordinates": {
+          "latitude": 30.74,
+          "longitude": 79.49499999999999,
+          "altitude": 2112,
+          "accuracy": 18,
+          "timestamp": 1797679687853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-l2",
+        "name": "Pine school",
+        "neighbourhoodId": "demo-n2",
+        "coordinates": {
+          "latitude": 30.735999999999997,
+          "longitude": 79.49,
+          "altitude": 2124,
+          "accuracy": 18,
+          "timestamp": 1797679597853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-l3",
+        "name": "Valley clinic",
+        "neighbourhoodId": "demo-n3",
+        "coordinates": {
+          "latitude": 30.735999999999997,
+          "longitude": 79.49499999999999,
+          "altitude": 2136,
+          "accuracy": 18,
+          "timestamp": 1797679507853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-l4",
+        "name": "Base square",
+        "neighbourhoodId": "demo-n4",
+        "coordinates": {
+          "latitude": 30.735999999999997,
+          "longitude": 79.5,
+          "altitude": 2148,
+          "accuracy": 18,
+          "timestamp": 1797679417853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-l5",
+        "name": "Water station",
+        "neighbourhoodId": "demo-n0",
+        "coordinates": {
+          "latitude": 30.74,
+          "longitude": 79.5,
+          "altitude": 2160,
+          "accuracy": 18,
+          "timestamp": 1797679327853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-l6",
+        "name": "North junction",
+        "neighbourhoodId": "demo-n1",
+        "coordinates": {
+          "latitude": 30.732,
+          "longitude": 79.49,
+          "altitude": 2172,
+          "accuracy": 18,
+          "timestamp": 1797679237853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-l7",
+        "name": "Community hall",
+        "neighbourhoodId": "demo-n2",
+        "coordinates": {
+          "latitude": 30.732,
+          "longitude": 79.5,
+          "altitude": 2184,
+          "accuracy": 18,
+          "timestamp": 1797679147853,
+          "simulated": true
+        },
+        "demo": true
+      }
+    ],
+    "peers": [
+      {
+        "id": "demo-d0",
+        "alias": "Ridge team",
+        "neighbourhoodId": "demo-n0",
+        "direct": true,
+        "available": true,
+        "rssi": -48,
+        "location": {
+          "latitude": 30.74,
+          "longitude": 79.49,
+          "altitude": 2100,
+          "accuracy": 18,
+          "timestamp": 1797679777853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d1",
+        "alias": "Medic Mira",
+        "neighbourhoodId": "demo-n1",
+        "direct": true,
+        "available": true,
+        "rssi": -61,
+        "location": {
+          "latitude": 30.74,
+          "longitude": 79.49499999999999,
+          "altitude": 2112,
+          "accuracy": 18,
+          "timestamp": 1797679687853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d2",
+        "alias": "River team",
+        "neighbourhoodId": "demo-n2",
+        "direct": true,
+        "available": true,
+        "rssi": -74,
+        "location": {
+          "latitude": 30.735999999999997,
+          "longitude": 79.49,
+          "altitude": 2124,
+          "accuracy": 18,
+          "timestamp": 1797679597853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d3",
+        "alias": "Pine volunteer",
+        "neighbourhoodId": "demo-n3",
+        "direct": true,
+        "available": false,
+        "rssi": -87,
+        "location": {
+          "latitude": 30.735999999999997,
+          "longitude": 79.49499999999999,
+          "altitude": 2136,
+          "accuracy": 18,
+          "timestamp": 1797679507853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d4",
+        "alias": "Valley team",
+        "neighbourhoodId": "demo-n4",
+        "direct": false,
+        "available": true,
+        "rssi": null,
+        "location": {
+          "latitude": 30.735999999999997,
+          "longitude": 79.5,
+          "altitude": 2148,
+          "accuracy": 18,
+          "timestamp": 1797679417853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d5",
+        "alias": "Water crew",
+        "neighbourhoodId": "demo-n0",
+        "direct": false,
+        "available": true,
+        "rssi": null,
+        "location": {
+          "latitude": 30.74,
+          "longitude": 79.5,
+          "altitude": 2160,
+          "accuracy": 18,
+          "timestamp": 1797679327853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d6",
+        "alias": "North scout",
+        "neighbourhoodId": "demo-n1",
+        "direct": false,
+        "available": true,
+        "rssi": null,
+        "location": {
+          "latitude": 30.732,
+          "longitude": 79.49,
+          "altitude": 2172,
+          "accuracy": 18,
+          "timestamp": 1797679237853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d7",
+        "alias": "Hall steward",
+        "neighbourhoodId": "demo-n2",
+        "direct": false,
+        "available": true,
+        "rssi": null,
+        "location": {
+          "latitude": 30.732,
+          "longitude": 79.5,
+          "altitude": 2184,
+          "accuracy": 18,
+          "timestamp": 1797679147853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d8",
+        "alias": "Supply team",
+        "neighbourhoodId": "demo-n3",
+        "direct": false,
+        "available": false,
+        "rssi": null,
+        "location": {
+          "latitude": 30.74,
+          "longitude": 79.49,
+          "altitude": 2100,
+          "accuracy": 18,
+          "timestamp": 1797679777853,
+          "simulated": true
+        },
+        "demo": true
+      },
+      {
+        "id": "demo-d9",
+        "alias": "Trail scout",
+        "neighbourhoodId": "demo-n4",
+        "direct": false,
+        "available": true,
+        "rssi": null,
+        "location": {
+          "latitude": 30.74,
+          "longitude": 79.49499999999999,
+          "altitude": 2112,
+          "accuracy": 18,
+          "timestamp": 1797679687853,
+          "simulated": true
+        },
+        "demo": true
+      }
+    ],
+    "records": [
+      {
+        "id": "demo-r0",
+        "kind": "request",
+        "title": "First aid kits",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d0",
+        "neighbourhoodId": "demo-n0",
+        "createdAt": 1797679417853,
+        "updatedAt": 1797679777853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "OPEN",
+        "delivery": "ACKNOWLEDGED",
+        "place": {
+          "name": "Ridge post",
+          "landmarkId": "demo-l0",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.49,
+            "altitude": 2100,
+            "accuracy": 18,
+            "timestamp": 1797679777853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679417853,
+            "actorId": "demo-d0",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [
+          "demo-d1"
+        ],
+        "category": "medical",
+        "mode": "request",
+        "quantity": 1,
+        "unit": "kits",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r1",
+        "kind": "request",
+        "title": "Drinking water",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d1",
+        "neighbourhoodId": "demo-n1",
+        "createdAt": 1797679237853,
+        "updatedAt": 1797679717853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "OPEN",
+        "delivery": "TRANSMITTED",
+        "place": {
+          "name": "Footbridge",
+          "landmarkId": "demo-l1",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.49499999999999,
+            "altitude": 2112,
+            "accuracy": 18,
+            "timestamp": 1797679687853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679237853,
+            "actorId": "demo-d1",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "category": "food",
+        "mode": "request",
+        "quantity": 2,
+        "unit": "packs",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r2",
+        "kind": "request",
+        "title": "Bandages",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d2",
+        "neighbourhoodId": "demo-n2",
+        "createdAt": 1797679057853,
+        "updatedAt": 1797679657853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "ACCEPTED",
+        "delivery": "UNCONFIRMED",
+        "place": {
+          "name": "Pine school",
+          "landmarkId": "demo-l2",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49,
+            "altitude": 2124,
+            "accuracy": 18,
+            "timestamp": 1797679597853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679057853,
+            "actorId": "demo-d2",
+            "text": "Created in fictional response exercise"
+          },
+          {
+            "at": 1797679657853,
+            "actorId": "demo-d3",
+            "text": "ACCEPTED"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-response2",
+            "deviceId": "demo-d3",
+            "alias": "Pine volunteer",
+            "at": 1797679657853,
+            "status": "accepted"
+          }
+        ],
+        "acknowledgements": [],
+        "category": "medical",
+        "mode": "request",
+        "quantity": 3,
+        "unit": "kits",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r3",
+        "kind": "request",
+        "title": "Rice packs",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d3",
+        "neighbourhoodId": "demo-n3",
+        "createdAt": 1797678877853,
+        "updatedAt": 1797679597853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "IN_PROGRESS",
+        "delivery": "QUEUED",
+        "place": {
+          "name": "Valley clinic",
+          "landmarkId": "demo-l3",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49499999999999,
+            "altitude": 2136,
+            "accuracy": 18,
+            "timestamp": 1797679507853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678877853,
+            "actorId": "demo-d3",
+            "text": "Created in fictional response exercise"
+          },
+          {
+            "at": 1797679597853,
+            "actorId": "demo-d4",
+            "text": "IN PROGRESS"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-response3",
+            "deviceId": "demo-d4",
+            "alias": "Valley team",
+            "at": 1797679597853,
+            "status": "accepted"
+          }
+        ],
+        "acknowledgements": [],
+        "category": "food",
+        "mode": "request",
+        "quantity": 4,
+        "unit": "packs",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r4",
+        "kind": "request",
+        "title": "Insulin cool packs",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d4",
+        "neighbourhoodId": "demo-n4",
+        "createdAt": 1797678697853,
+        "updatedAt": 1797679537853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "RESOLVED",
+        "delivery": "ACKNOWLEDGED",
+        "place": {
+          "name": "Base square",
+          "landmarkId": "demo-l4",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.5,
+            "altitude": 2148,
+            "accuracy": 18,
+            "timestamp": 1797679417853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678697853,
+            "actorId": "demo-d4",
+            "text": "Created in fictional response exercise"
+          },
+          {
+            "at": 1797679537853,
+            "actorId": "demo-d5",
+            "text": "Delivery confirmed by request owner"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-response4",
+            "deviceId": "demo-d5",
+            "alias": "Water crew",
+            "at": 1797679537853,
+            "status": "delivered"
+          }
+        ],
+        "acknowledgements": [
+          "demo-d5"
+        ],
+        "category": "medical",
+        "mode": "request",
+        "quantity": 1,
+        "unit": "kits",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r5",
+        "kind": "request",
+        "title": "Water filters",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d5",
+        "neighbourhoodId": "demo-n0",
+        "createdAt": 1797678517853,
+        "updatedAt": 1797679477853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "CANCELLED",
+        "delivery": "TRANSMITTED",
+        "place": {
+          "name": "Water station",
+          "landmarkId": "demo-l5",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.5,
+            "altitude": 2160,
+            "accuracy": 18,
+            "timestamp": 1797679327853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678517853,
+            "actorId": "demo-d5",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "category": "food",
+        "mode": "request",
+        "quantity": 2,
+        "unit": "packs",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r6",
+        "kind": "request",
+        "title": "Splints",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d6",
+        "neighbourhoodId": "demo-n1",
+        "createdAt": 1797678337853,
+        "updatedAt": 1797679417853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "EXPIRED",
+        "delivery": "UNCONFIRMED",
+        "place": {
+          "name": "North junction",
+          "landmarkId": "demo-l6",
+          "coordinates": {
+            "latitude": 30.732,
+            "longitude": 79.49,
+            "altitude": 2172,
+            "accuracy": 18,
+            "timestamp": 1797679237853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678337853,
+            "actorId": "demo-d6",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "category": "medical",
+        "mode": "offer",
+        "quantity": 3,
+        "unit": "kits",
+        "expiresAt": 1797679717853
+      },
+      {
+        "id": "demo-r7",
+        "kind": "request",
+        "title": "Ready meals",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d7",
+        "neighbourhoodId": "demo-n2",
+        "createdAt": 1797678157853,
+        "updatedAt": 1797679357853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "OPEN",
+        "delivery": "QUEUED",
+        "place": {
+          "name": "Community hall",
+          "landmarkId": "demo-l7",
+          "coordinates": {
+            "latitude": 30.732,
+            "longitude": 79.5,
+            "altitude": 2184,
+            "accuracy": 18,
+            "timestamp": 1797679147853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678157853,
+            "actorId": "demo-d7",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "category": "food",
+        "mode": "offer",
+        "quantity": 4,
+        "unit": "packs",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r8",
+        "kind": "request",
+        "title": "Antiseptic",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d8",
+        "neighbourhoodId": "demo-n3",
+        "createdAt": 1797677977853,
+        "updatedAt": 1797679297853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "OPEN",
+        "delivery": "ACKNOWLEDGED",
+        "place": {
+          "name": "Ridge post",
+          "landmarkId": "demo-l0",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.49,
+            "altitude": 2100,
+            "accuracy": 18,
+            "timestamp": 1797679777853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797677977853,
+            "actorId": "demo-d8",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [
+          "demo-d9"
+        ],
+        "category": "medical",
+        "mode": "request",
+        "quantity": 1,
+        "unit": "kits",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r9",
+        "kind": "request",
+        "title": "Infant formula",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d9",
+        "neighbourhoodId": "demo-n4",
+        "createdAt": 1797677797853,
+        "updatedAt": 1797679237853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "ACCEPTED",
+        "delivery": "TRANSMITTED",
+        "place": {
+          "name": "Footbridge",
+          "landmarkId": "demo-l1",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.49499999999999,
+            "altitude": 2112,
+            "accuracy": 18,
+            "timestamp": 1797679687853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797677797853,
+            "actorId": "demo-d9",
+            "text": "Created in fictional response exercise"
+          },
+          {
+            "at": 1797679237853,
+            "actorId": "demo-d0",
+            "text": "ACCEPTED"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-response9",
+            "deviceId": "demo-d0",
+            "alias": "Ridge team",
+            "at": 1797679237853,
+            "status": "accepted"
+          }
+        ],
+        "acknowledgements": [],
+        "category": "food",
+        "mode": "request",
+        "quantity": 2,
+        "unit": "packs",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r10",
+        "kind": "request",
+        "title": "Thermal blankets",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d0",
+        "neighbourhoodId": "demo-n0",
+        "createdAt": 1797677617853,
+        "updatedAt": 1797679177853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "IN_PROGRESS",
+        "delivery": "UNCONFIRMED",
+        "place": {
+          "name": "Pine school",
+          "landmarkId": "demo-l2",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49,
+            "altitude": 2124,
+            "accuracy": 18,
+            "timestamp": 1797679597853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797677617853,
+            "actorId": "demo-d0",
+            "text": "Created in fictional response exercise"
+          },
+          {
+            "at": 1797679177853,
+            "actorId": "demo-d1",
+            "text": "IN PROGRESS"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-response10",
+            "deviceId": "demo-d1",
+            "alias": "Medic Mira",
+            "at": 1797679177853,
+            "status": "accepted"
+          }
+        ],
+        "acknowledgements": [],
+        "category": "medical",
+        "mode": "request",
+        "quantity": 3,
+        "unit": "kits",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-r11",
+        "kind": "request",
+        "title": "Electrolytes",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d1",
+        "neighbourhoodId": "demo-n1",
+        "createdAt": 1797677437853,
+        "updatedAt": 1797679117853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "RESOLVED",
+        "delivery": "QUEUED",
+        "place": {
+          "name": "Valley clinic",
+          "landmarkId": "demo-l3",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49499999999999,
+            "altitude": 2136,
+            "accuracy": 18,
+            "timestamp": 1797679507853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797677437853,
+            "actorId": "demo-d1",
+            "text": "Created in fictional response exercise"
+          },
+          {
+            "at": 1797679117853,
+            "actorId": "demo-d2",
+            "text": "Delivery confirmed by request owner"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-response11",
+            "deviceId": "demo-d2",
+            "alias": "River team",
+            "at": 1797679117853,
+            "status": "delivered"
+          }
+        ],
+        "acknowledgements": [],
+        "category": "food",
+        "mode": "request",
+        "quantity": 4,
+        "unit": "packs",
+        "expiresAt": 1797766177853
+      },
+      {
+        "id": "demo-sos0",
+        "kind": "sos",
+        "title": "Assistance at footbridge",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d1",
+        "neighbourhoodId": "demo-n1",
+        "createdAt": 1797679237853,
+        "updatedAt": 1797679717853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "OPEN",
+        "delivery": "TRANSMITTED",
+        "place": {
+          "name": "Footbridge",
+          "landmarkId": "demo-l1",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.49499999999999,
+            "altitude": 2112,
+            "accuracy": 18,
+            "timestamp": 1797679687853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679237853,
+            "actorId": "demo-d1",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-sos-response0",
+            "deviceId": "demo-d3",
+            "alias": "Pine volunteer",
+            "at": 1797679717853,
+            "status": "accepted"
+          }
+        ],
+        "acknowledgements": [],
+        "beaconMuted": true
+      },
+      {
+        "id": "demo-sos1",
+        "kind": "sos",
+        "title": "Injured walker at ridge",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d2",
+        "neighbourhoodId": "demo-n2",
+        "createdAt": 1797679057853,
+        "updatedAt": 1797679657853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "OPEN",
+        "delivery": "UNCONFIRMED",
+        "place": {
+          "name": "Pine school",
+          "landmarkId": "demo-l2",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49,
+            "altitude": 2124,
+            "accuracy": 18,
+            "timestamp": 1797679597853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679057853,
+            "actorId": "demo-d2",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-sos-response1",
+            "deviceId": "demo-d4",
+            "alias": "Valley team",
+            "at": 1797679717853,
+            "status": "offered"
+          }
+        ],
+        "acknowledgements": [],
+        "beaconMuted": true
+      },
+      {
+        "id": "demo-sos2",
+        "kind": "sos",
+        "title": "Evacuation completed",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d3",
+        "neighbourhoodId": "demo-n3",
+        "createdAt": 1797678877853,
+        "updatedAt": 1797679597853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "RESOLVED",
+        "delivery": "QUEUED",
+        "place": {
+          "name": "Valley clinic",
+          "landmarkId": "demo-l3",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49499999999999,
+            "altitude": 2136,
+            "accuracy": 18,
+            "timestamp": 1797679507853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678877853,
+            "actorId": "demo-d3",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [
+          {
+            "id": "demo-sos-response2",
+            "deviceId": "demo-d5",
+            "alias": "Water crew",
+            "at": 1797679717853,
+            "status": "delivered"
+          }
+        ],
+        "acknowledgements": [],
+        "beaconMuted": true
+      },
+      {
+        "id": "demo-path0",
+        "kind": "path",
+        "title": "Ridge post → Footbridge",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d0",
+        "neighbourhoodId": "demo-n0",
+        "createdAt": 1797679417853,
+        "updatedAt": 1797679777853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "CLEAR",
+        "delivery": "ACKNOWLEDGED",
+        "place": {
+          "name": "Ridge post",
+          "landmarkId": "demo-l0",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.49,
+            "altitude": 2100,
+            "accuracy": 18,
+            "timestamp": 1797679777853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679417853,
+            "actorId": "demo-d0",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [
+          "demo-d1"
+        ],
+        "fromId": "demo-l0",
+        "toId": "demo-l1",
+        "track": []
+      },
+      {
+        "id": "demo-path1",
+        "kind": "path",
+        "title": "Ridge post → Pine school",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d1",
+        "neighbourhoodId": "demo-n1",
+        "createdAt": 1797679237853,
+        "updatedAt": 1797679717853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "BLOCKED",
+        "delivery": "TRANSMITTED",
+        "place": {
+          "name": "Footbridge",
+          "landmarkId": "demo-l1",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.49499999999999,
+            "altitude": 2112,
+            "accuracy": 18,
+            "timestamp": 1797679687853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679237853,
+            "actorId": "demo-d1",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "fromId": "demo-l0",
+        "toId": "demo-l2",
+        "track": []
+      },
+      {
+        "id": "demo-path2",
+        "kind": "path",
+        "title": "Footbridge → Valley clinic",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d2",
+        "neighbourhoodId": "demo-n2",
+        "createdAt": 1797679057853,
+        "updatedAt": 1797679657853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "UNEXPLORED",
+        "delivery": "UNCONFIRMED",
+        "place": {
+          "name": "Pine school",
+          "landmarkId": "demo-l2",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49,
+            "altitude": 2124,
+            "accuracy": 18,
+            "timestamp": 1797679597853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679057853,
+            "actorId": "demo-d2",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "fromId": "demo-l1",
+        "toId": "demo-l3",
+        "track": []
+      },
+      {
+        "id": "demo-path3",
+        "kind": "path",
+        "title": "Pine school → Valley clinic",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d3",
+        "neighbourhoodId": "demo-n3",
+        "createdAt": 1797678877853,
+        "updatedAt": 1797679597853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "HAZARDOUS",
+        "delivery": "QUEUED",
+        "place": {
+          "name": "Valley clinic",
+          "landmarkId": "demo-l3",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49499999999999,
+            "altitude": 2136,
+            "accuracy": 18,
+            "timestamp": 1797679507853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678877853,
+            "actorId": "demo-d3",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "fromId": "demo-l2",
+        "toId": "demo-l3",
+        "track": []
+      },
+      {
+        "id": "demo-path4",
+        "kind": "path",
+        "title": "Valley clinic → Base square",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d4",
+        "neighbourhoodId": "demo-n4",
+        "createdAt": 1797678697853,
+        "updatedAt": 1797679537853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "CLEAR",
+        "delivery": "ACKNOWLEDGED",
+        "place": {
+          "name": "Base square",
+          "landmarkId": "demo-l4",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.5,
+            "altitude": 2148,
+            "accuracy": 18,
+            "timestamp": 1797679417853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678697853,
+            "actorId": "demo-d4",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [
+          "demo-d5"
+        ],
+        "fromId": "demo-l3",
+        "toId": "demo-l4",
+        "track": []
+      },
+      {
+        "id": "demo-path5",
+        "kind": "path",
+        "title": "Footbridge → Water station",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d5",
+        "neighbourhoodId": "demo-n0",
+        "createdAt": 1797678517853,
+        "updatedAt": 1797679477853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "UNEXPLORED",
+        "delivery": "TRANSMITTED",
+        "place": {
+          "name": "Water station",
+          "landmarkId": "demo-l5",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.5,
+            "altitude": 2160,
+            "accuracy": 18,
+            "timestamp": 1797679327853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678517853,
+            "actorId": "demo-d5",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "fromId": "demo-l1",
+        "toId": "demo-l5",
+        "track": []
+      },
+      {
+        "id": "demo-path6",
+        "kind": "path",
+        "title": "Pine school → North junction",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d6",
+        "neighbourhoodId": "demo-n1",
+        "createdAt": 1797678337853,
+        "updatedAt": 1797679417853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "ABORTED",
+        "delivery": "UNCONFIRMED",
+        "place": {
+          "name": "North junction",
+          "landmarkId": "demo-l6",
+          "coordinates": {
+            "latitude": 30.732,
+            "longitude": 79.49,
+            "altitude": 2172,
+            "accuracy": 18,
+            "timestamp": 1797679237853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678337853,
+            "actorId": "demo-d6",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "fromId": "demo-l2",
+        "toId": "demo-l6",
+        "track": []
+      },
+      {
+        "id": "demo-path7",
+        "kind": "path",
+        "title": "Base square → Community hall",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d7",
+        "neighbourhoodId": "demo-n2",
+        "createdAt": 1797678157853,
+        "updatedAt": 1797679357853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "CLEAR",
+        "delivery": "QUEUED",
+        "place": {
+          "name": "Community hall",
+          "landmarkId": "demo-l7",
+          "coordinates": {
+            "latitude": 30.732,
+            "longitude": 79.5,
+            "altitude": 2184,
+            "accuracy": 18,
+            "timestamp": 1797679147853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678157853,
+            "actorId": "demo-d7",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "fromId": "demo-l4",
+        "toId": "demo-l7",
+        "track": []
+      },
+      {
+        "id": "demo-shelter0",
+        "kind": "shelter",
+        "title": "Pine school shelter",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d2",
+        "neighbourhoodId": "demo-n2",
+        "createdAt": 1797679057853,
+        "updatedAt": 1797679657853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "OPEN",
+        "delivery": "UNCONFIRMED",
+        "place": {
+          "name": "Pine school",
+          "landmarkId": "demo-l2",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49,
+            "altitude": 2124,
+            "accuracy": 18,
+            "timestamp": 1797679597853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679057853,
+            "actorId": "demo-d2",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "capacity": 40,
+        "occupancy": 32,
+        "supplies": "Blankets, water"
+      },
+      {
+        "id": "demo-shelter1",
+        "kind": "shelter",
+        "title": "Community hall shelter",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d3",
+        "neighbourhoodId": "demo-n3",
+        "createdAt": 1797678877853,
+        "updatedAt": 1797679597853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "OPEN",
+        "delivery": "QUEUED",
+        "place": {
+          "name": "Valley clinic",
+          "landmarkId": "demo-l3",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49499999999999,
+            "altitude": 2136,
+            "accuracy": 18,
+            "timestamp": 1797679507853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678877853,
+            "actorId": "demo-d3",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [],
+        "capacity": 60,
+        "occupancy": 60,
+        "supplies": "Meals, first aid"
+      },
+      {
+        "id": "demo-shelter2",
+        "kind": "shelter",
+        "title": "Base relief tent",
+        "description": "Fictional coordination record for the valley response exercise.",
+        "ownerId": "demo-d4",
+        "neighbourhoodId": "demo-n4",
+        "createdAt": 1797678697853,
+        "updatedAt": 1797679537853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "OPEN",
+        "delivery": "ACKNOWLEDGED",
+        "place": {
+          "name": "Base square",
+          "landmarkId": "demo-l4",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.5,
+            "altitude": 2148,
+            "accuracy": 18,
+            "timestamp": 1797679417853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678697853,
+            "actorId": "demo-d4",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [
+          "demo-d5"
+        ],
+        "capacity": 20,
+        "occupancy": 8,
+        "supplies": "Water, charging"
+      },
+      {
+        "id": "demo-hazard0",
+        "kind": "hazard",
+        "title": "Rockfall",
+        "description": "Community observation; verify conditions before travel.",
+        "ownerId": "demo-d1",
+        "neighbourhoodId": "demo-n1",
+        "createdAt": 1797679237853,
+        "updatedAt": 1797679717853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "OPEN",
+        "delivery": "TRANSMITTED",
+        "place": {
+          "name": "Footbridge",
+          "landmarkId": "demo-l1",
+          "coordinates": {
+            "latitude": 30.74,
+            "longitude": 79.49499999999999,
+            "altitude": 2112,
+            "accuracy": 18,
+            "timestamp": 1797679687853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679237853,
+            "actorId": "demo-d1",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": []
+      },
+      {
+        "id": "demo-hazard1",
+        "kind": "hazard",
+        "title": "Flooded crossing",
+        "description": "Community observation; verify conditions before travel.",
+        "ownerId": "demo-d2",
+        "neighbourhoodId": "demo-n2",
+        "createdAt": 1797679057853,
+        "updatedAt": 1797679657853,
+        "version": 1,
+        "demo": true,
+        "urgency": "critical",
+        "status": "OPEN",
+        "delivery": "UNCONFIRMED",
+        "place": {
+          "name": "Pine school",
+          "landmarkId": "demo-l2",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49,
+            "altitude": 2124,
+            "accuracy": 18,
+            "timestamp": 1797679597853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797679057853,
+            "actorId": "demo-d2",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": []
+      },
+      {
+        "id": "demo-hazard2",
+        "kind": "hazard",
+        "title": "Unstable slope",
+        "description": "Community observation; verify conditions before travel.",
+        "ownerId": "demo-d3",
+        "neighbourhoodId": "demo-n3",
+        "createdAt": 1797678877853,
+        "updatedAt": 1797679597853,
+        "version": 1,
+        "demo": true,
+        "urgency": "normal",
+        "status": "OPEN",
+        "delivery": "QUEUED",
+        "place": {
+          "name": "Valley clinic",
+          "landmarkId": "demo-l3",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.49499999999999,
+            "altitude": 2136,
+            "accuracy": 18,
+            "timestamp": 1797679507853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678877853,
+            "actorId": "demo-d3",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": []
+      },
+      {
+        "id": "demo-hazard3",
+        "kind": "hazard",
+        "title": "Fallen trees",
+        "description": "Community observation; verify conditions before travel.",
+        "ownerId": "demo-d4",
+        "neighbourhoodId": "demo-n4",
+        "createdAt": 1797678697853,
+        "updatedAt": 1797679537853,
+        "version": 1,
+        "demo": true,
+        "urgency": "high",
+        "status": "OPEN",
+        "delivery": "ACKNOWLEDGED",
+        "place": {
+          "name": "Base square",
+          "landmarkId": "demo-l4",
+          "coordinates": {
+            "latitude": 30.735999999999997,
+            "longitude": 79.5,
+            "altitude": 2148,
+            "accuracy": 18,
+            "timestamp": 1797679417853,
+            "simulated": true
+          }
+        },
+        "history": [
+          {
+            "at": 1797678697853,
+            "actorId": "demo-d4",
+            "text": "Created in fictional response exercise"
+          }
+        ],
+        "responses": [],
+        "acknowledgements": [
+          "demo-d5"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "demo-event0",
+        "at": 1797679777853,
+        "text": "Mock peer observed",
+        "nodeIds": [
+          "demo-d0",
+          "demo-d1"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event1",
+        "at": 1797679732853,
+        "text": "Mock record received",
+        "nodeIds": [
+          "demo-d1",
+          "demo-d2"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event2",
+        "at": 1797679687853,
+        "text": "Mock receipt acknowledged",
+        "nodeIds": [
+          "demo-d2",
+          "demo-d3"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event3",
+        "at": 1797679642853,
+        "text": "Mock peer observed",
+        "nodeIds": [
+          "demo-d3",
+          "demo-d4"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event4",
+        "at": 1797679597853,
+        "text": "Mock record received",
+        "nodeIds": [
+          "demo-d4",
+          "demo-d5"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event5",
+        "at": 1797679552853,
+        "text": "Mock receipt acknowledged",
+        "nodeIds": [
+          "demo-d5",
+          "demo-d6"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event6",
+        "at": 1797679507853,
+        "text": "Mock peer observed",
+        "nodeIds": [
+          "demo-d6",
+          "demo-d7"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event7",
+        "at": 1797679462853,
+        "text": "Mock record received",
+        "nodeIds": [
+          "demo-d7",
+          "demo-d8"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event8",
+        "at": 1797679417853,
+        "text": "Mock receipt acknowledged",
+        "nodeIds": [
+          "demo-d8",
+          "demo-d9"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event9",
+        "at": 1797679372853,
+        "text": "Mock peer observed",
+        "nodeIds": [
+          "demo-d9",
+          "demo-d0"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event10",
+        "at": 1797679327853,
+        "text": "Mock record received",
+        "nodeIds": [
+          "demo-d0",
+          "demo-d1"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event11",
+        "at": 1797679282853,
+        "text": "Mock receipt acknowledged",
+        "nodeIds": [
+          "demo-d1",
+          "demo-d2"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event12",
+        "at": 1797679237853,
+        "text": "Mock peer observed",
+        "nodeIds": [
+          "demo-d2",
+          "demo-d3"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event13",
+        "at": 1797679192853,
+        "text": "Mock record received",
+        "nodeIds": [
+          "demo-d3",
+          "demo-d4"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event14",
+        "at": 1797679147853,
+        "text": "Mock receipt acknowledged",
+        "nodeIds": [
+          "demo-d4",
+          "demo-d5"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event15",
+        "at": 1797679102853,
+        "text": "Mock peer observed",
+        "nodeIds": [
+          "demo-d5",
+          "demo-d6"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event16",
+        "at": 1797679057853,
+        "text": "Mock record received",
+        "nodeIds": [
+          "demo-d6",
+          "demo-d7"
+        ],
+        "demo": true
+      },
+      {
+        "id": "demo-event17",
+        "at": 1797679012853,
+        "text": "Mock receipt acknowledged",
+        "nodeIds": [
+          "demo-d7",
+          "demo-d8"
+        ],
+        "demo": true
+      }
+    ],
+    "outbox": [
+      {
+        "id": "demo-message-demo-r3",
+        "senderId": "demo-d3",
+        "type": "record",
+        "createdAt": 1797679777853,
+        "priority": "normal",
+        "payload": {
+          "id": "demo-r3",
+          "kind": "request",
+          "title": "Rice packs",
+          "description": "Fictional coordination record for the valley response exercise.",
+          "ownerId": "demo-d3",
+          "neighbourhoodId": "demo-n3",
+          "createdAt": 1797678877853,
+          "updatedAt": 1797679597853,
+          "version": 1,
+          "demo": true,
+          "urgency": "normal",
+          "status": "IN_PROGRESS",
+          "delivery": "QUEUED",
+          "place": {
+            "name": "Valley clinic",
+            "landmarkId": "demo-l3",
+            "coordinates": {
+              "latitude": 30.735999999999997,
+              "longitude": 79.49499999999999,
+              "altitude": 2136,
+              "accuracy": 18,
+              "timestamp": 1797679507853,
+              "simulated": true
+            }
+          },
+          "history": [
+            {
+              "at": 1797678877853,
+              "actorId": "demo-d3",
+              "text": "Created in fictional response exercise"
+            },
+            {
+              "at": 1797679597853,
+              "actorId": "demo-d4",
+              "text": "IN PROGRESS"
+            }
+          ],
+          "responses": [
+            {
+              "id": "demo-response3",
+              "deviceId": "demo-d4",
+              "alias": "Valley team",
+              "at": 1797679597853,
+              "status": "accepted"
+            }
+          ],
+          "acknowledgements": [],
+          "category": "food",
+          "mode": "request",
+          "quantity": 4,
+          "unit": "packs",
+          "expiresAt": 1797766177853
+        }
+      },
+      {
+        "id": "demo-message-demo-r7",
+        "senderId": "demo-d7",
+        "type": "record",
+        "createdAt": 1797679777853,
+        "priority": "high",
+        "payload": {
+          "id": "demo-r7",
+          "kind": "request",
+          "title": "Ready meals",
+          "description": "Fictional coordination record for the valley response exercise.",
+          "ownerId": "demo-d7",
+          "neighbourhoodId": "demo-n2",
+          "createdAt": 1797678157853,
+          "updatedAt": 1797679357853,
+          "version": 1,
+          "demo": true,
+          "urgency": "high",
+          "status": "OPEN",
+          "delivery": "QUEUED",
+          "place": {
+            "name": "Community hall",
+            "landmarkId": "demo-l7",
+            "coordinates": {
+              "latitude": 30.732,
+              "longitude": 79.5,
+              "altitude": 2184,
+              "accuracy": 18,
+              "timestamp": 1797679147853,
+              "simulated": true
+            }
+          },
+          "history": [
+            {
+              "at": 1797678157853,
+              "actorId": "demo-d7",
+              "text": "Created in fictional response exercise"
+            }
+          ],
+          "responses": [],
+          "acknowledgements": [],
+          "category": "food",
+          "mode": "offer",
+          "quantity": 4,
+          "unit": "packs",
+          "expiresAt": 1797766177853
+        }
+      },
+      {
+        "id": "demo-message-demo-r11",
+        "senderId": "demo-d1",
+        "type": "record",
+        "createdAt": 1797679777853,
+        "priority": "critical",
+        "payload": {
+          "id": "demo-r11",
+          "kind": "request",
+          "title": "Electrolytes",
+          "description": "Fictional coordination record for the valley response exercise.",
+          "ownerId": "demo-d1",
+          "neighbourhoodId": "demo-n1",
+          "createdAt": 1797677437853,
+          "updatedAt": 1797679117853,
+          "version": 1,
+          "demo": true,
+          "urgency": "critical",
+          "status": "RESOLVED",
+          "delivery": "QUEUED",
+          "place": {
+            "name": "Valley clinic",
+            "landmarkId": "demo-l3",
+            "coordinates": {
+              "latitude": 30.735999999999997,
+              "longitude": 79.49499999999999,
+              "altitude": 2136,
+              "accuracy": 18,
+              "timestamp": 1797679507853,
+              "simulated": true
+            }
+          },
+          "history": [
+            {
+              "at": 1797677437853,
+              "actorId": "demo-d1",
+              "text": "Created in fictional response exercise"
+            },
+            {
+              "at": 1797679117853,
+              "actorId": "demo-d2",
+              "text": "Delivery confirmed by request owner"
+            }
+          ],
+          "responses": [
+            {
+              "id": "demo-response11",
+              "deviceId": "demo-d2",
+              "alias": "River team",
+              "at": 1797679117853,
+              "status": "delivered"
+            }
+          ],
+          "acknowledgements": [],
+          "category": "food",
+          "mode": "request",
+          "quantity": 4,
+          "unit": "packs",
+          "expiresAt": 1797766177853
+        }
+      },
+      {
+        "id": "demo-message-demo-sos2",
+        "senderId": "demo-d3",
+        "type": "record",
+        "createdAt": 1797679777853,
+        "priority": "critical",
+        "payload": {
+          "id": "demo-sos2",
+          "kind": "sos",
+          "title": "Evacuation completed",
+          "description": "Fictional coordination record for the valley response exercise.",
+          "ownerId": "demo-d3",
+          "neighbourhoodId": "demo-n3",
+          "createdAt": 1797678877853,
+          "updatedAt": 1797679597853,
+          "version": 1,
+          "demo": true,
+          "urgency": "critical",
+          "status": "RESOLVED",
+          "delivery": "QUEUED",
+          "place": {
+            "name": "Valley clinic",
+            "landmarkId": "demo-l3",
+            "coordinates": {
+              "latitude": 30.735999999999997,
+              "longitude": 79.49499999999999,
+              "altitude": 2136,
+              "accuracy": 18,
+              "timestamp": 1797679507853,
+              "simulated": true
+            }
+          },
+          "history": [
+            {
+              "at": 1797678877853,
+              "actorId": "demo-d3",
+              "text": "Created in fictional response exercise"
+            }
+          ],
+          "responses": [
+            {
+              "id": "demo-sos-response2",
+              "deviceId": "demo-d5",
+              "alias": "Water crew",
+              "at": 1797679717853,
+              "status": "delivered"
+            }
+          ],
+          "acknowledgements": [],
+          "beaconMuted": true
+        }
+      },
+      {
+        "id": "demo-message-demo-path3",
+        "senderId": "demo-d3",
+        "type": "record",
+        "createdAt": 1797679777853,
+        "priority": "normal",
+        "payload": {
+          "id": "demo-path3",
+          "kind": "path",
+          "title": "Pine school → Valley clinic",
+          "description": "Fictional coordination record for the valley response exercise.",
+          "ownerId": "demo-d3",
+          "neighbourhoodId": "demo-n3",
+          "createdAt": 1797678877853,
+          "updatedAt": 1797679597853,
+          "version": 1,
+          "demo": true,
+          "urgency": "normal",
+          "status": "HAZARDOUS",
+          "delivery": "QUEUED",
+          "place": {
+            "name": "Valley clinic",
+            "landmarkId": "demo-l3",
+            "coordinates": {
+              "latitude": 30.735999999999997,
+              "longitude": 79.49499999999999,
+              "altitude": 2136,
+              "accuracy": 18,
+              "timestamp": 1797679507853,
+              "simulated": true
+            }
+          },
+          "history": [
+            {
+              "at": 1797678877853,
+              "actorId": "demo-d3",
+              "text": "Created in fictional response exercise"
+            }
+          ],
+          "responses": [],
+          "acknowledgements": [],
+          "fromId": "demo-l2",
+          "toId": "demo-l3",
+          "track": []
+        }
+      },
+      {
+        "id": "demo-message-demo-path7",
+        "senderId": "demo-d7",
+        "type": "record",
+        "createdAt": 1797679777853,
+        "priority": "high",
+        "payload": {
+          "id": "demo-path7",
+          "kind": "path",
+          "title": "Base square → Community hall",
+          "description": "Fictional coordination record for the valley response exercise.",
+          "ownerId": "demo-d7",
+          "neighbourhoodId": "demo-n2",
+          "createdAt": 1797678157853,
+          "updatedAt": 1797679357853,
+          "version": 1,
+          "demo": true,
+          "urgency": "high",
+          "status": "CLEAR",
+          "delivery": "QUEUED",
+          "place": {
+            "name": "Community hall",
+            "landmarkId": "demo-l7",
+            "coordinates": {
+              "latitude": 30.732,
+              "longitude": 79.5,
+              "altitude": 2184,
+              "accuracy": 18,
+              "timestamp": 1797679147853,
+              "simulated": true
+            }
+          },
+          "history": [
+            {
+              "at": 1797678157853,
+              "actorId": "demo-d7",
+              "text": "Created in fictional response exercise"
+            }
+          ],
+          "responses": [],
+          "acknowledgements": [],
+          "fromId": "demo-l4",
+          "toId": "demo-l7",
+          "track": []
+        }
+      },
+      {
+        "id": "demo-message-demo-shelter1",
+        "senderId": "demo-d3",
+        "type": "record",
+        "createdAt": 1797679777853,
+        "priority": "normal",
+        "payload": {
+          "id": "demo-shelter1",
+          "kind": "shelter",
+          "title": "Community hall shelter",
+          "description": "Fictional coordination record for the valley response exercise.",
+          "ownerId": "demo-d3",
+          "neighbourhoodId": "demo-n3",
+          "createdAt": 1797678877853,
+          "updatedAt": 1797679597853,
+          "version": 1,
+          "demo": true,
+          "urgency": "normal",
+          "status": "OPEN",
+          "delivery": "QUEUED",
+          "place": {
+            "name": "Valley clinic",
+            "landmarkId": "demo-l3",
+            "coordinates": {
+              "latitude": 30.735999999999997,
+              "longitude": 79.49499999999999,
+              "altitude": 2136,
+              "accuracy": 18,
+              "timestamp": 1797679507853,
+              "simulated": true
+            }
+          },
+          "history": [
+            {
+              "at": 1797678877853,
+              "actorId": "demo-d3",
+              "text": "Created in fictional response exercise"
+            }
+          ],
+          "responses": [],
+          "acknowledgements": [],
+          "capacity": 60,
+          "occupancy": 60,
+          "supplies": "Meals, first aid"
+        }
+      },
+      {
+        "id": "demo-message-demo-hazard2",
+        "senderId": "demo-d3",
+        "type": "record",
+        "createdAt": 1797679777853,
+        "priority": "normal",
+        "payload": {
+          "id": "demo-hazard2",
+          "kind": "hazard",
+          "title": "Unstable slope",
+          "description": "Community observation; verify conditions before travel.",
+          "ownerId": "demo-d3",
+          "neighbourhoodId": "demo-n3",
+          "createdAt": 1797678877853,
+          "updatedAt": 1797679597853,
+          "version": 1,
+          "demo": true,
+          "urgency": "normal",
+          "status": "OPEN",
+          "delivery": "QUEUED",
+          "place": {
+            "name": "Valley clinic",
+            "landmarkId": "demo-l3",
+            "coordinates": {
+              "latitude": 30.735999999999997,
+              "longitude": 79.49499999999999,
+              "altitude": 2136,
+              "accuracy": 18,
+              "timestamp": 1797679507853,
+              "simulated": true
+            }
+          },
+          "history": [
+            {
+              "at": 1797678877853,
+              "actorId": "demo-d3",
+              "text": "Created in fictional response exercise"
+            }
+          ],
+          "responses": [],
+          "acknowledgements": []
+        }
+      }
+    ]
+  }
+}

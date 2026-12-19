@@ -1,0 +1,1979 @@
+You are responsible for implementing the complete frontend of RELAY, an offline-first, decentralized emergency response and community coordination mobile application.
+
+============================================================
+1. PROJECT CONTEXT
+============================================================
+
+The existing project is located at:
+
+/home/niranjanm/main/projects/relay
+
+The initial Expo application has already been created, the required dependencies have been installed, and the development environment has been configured inside a restricted rootless Docker container.
+
+Before implementing anything:
+
+- Read BUILD_PLAN.md in the project root thoroughly.
+- Read README.md.
+- Inspect package.json and the existing project structure.
+- Inspect the existing Expo configuration and dependencies.
+- Understand the complete product requirements before making architectural or UI decisions.
+
+BUILD_PLAN.md contains the master product specification. However, the implementation scope and restrictions in this prompt take precedence for the current development phase.
+
+Do not initialize another Expo project. Work within the existing project.
+
+============================================================
+2. PRIMARY OBJECTIVE AND IMPLEMENTATION SCOPE
+============================================================
+
+Build the complete, polished frontend of RELAY using React Native, Expo and TypeScript.
+
+RELAY is a decentralized emergency coordination application designed for mountainous, remote, disaster-affected and isolated regions where internet and cellular connectivity may be unavailable.
+
+The application allows users to request medical aid, request food and water, broadcast emergency SOS alerts, explore routes, find nearby participating people, report hazards and coordinate community assistance.
+
+The application is not a conventional chat application. It is a structured emergency coordination system where users create needs, respond to needs and manage their resolution.
+
+For the current phase:
+
+- Implement the complete application UI.
+- Implement frontend workflows and local application logic.
+- Implement realistic dummy data.
+- Implement a functional mock networking transport.
+- Implement local state management and persistence.
+- Implement audio, vibration, location and other device functionality where practical.
+- Expose clean, documented interfaces for future BLE and WebSocket integration.
+- Ensure the application works with Expo Web and remains compatible with native Android builds.
+- Create development scripts for seeding and clearing dummy data.
+- Document the implementation thoroughly.
+
+Do not implement the actual BLE mesh protocol.
+
+Do not implement actual distributed networking.
+
+Do not implement a WebSocket server or Docker network simulation during this phase.
+
+Another developer will implement the actual BLE networking engine. Your responsibility is to ensure that the application can integrate with that engine without requiring a rewrite of the frontend.
+
+============================================================
+3. EXISTING TECHNOLOGY STACK
+============================================================
+
+Use the existing dependencies and technology stack.
+
+Framework:
+- React Native
+- Expo
+- React Native Web
+- TypeScript
+- Expo Router
+- Metro bundler
+
+Styling:
+- React Native StyleSheet
+- Custom reusable UI components
+
+State management:
+- Zustand
+
+Graphics:
+- Lucide React Native
+- React Native SVG
+
+Device functionality:
+- expo-font
+- expo-audio
+- expo-haptics
+- expo-notifications
+- expo-battery
+- expo-location
+- expo-crypto
+- React Native Vibration API
+
+Storage:
+- expo-sqlite for native Android
+- IndexedDB for browser-based persistence
+
+Native integration:
+- Expo Development Builds
+- Expo Modules API for future native BLE integration
+
+Development:
+- npm
+- Git
+- Existing rootless Docker container
+
+Do not introduce Vite, Capacitor, Tailwind CSS, NativeWind, Redux, ORM libraries, external component libraries or cloud services.
+
+Do not install additional dependencies unless absolutely necessary. Prefer existing installed packages and built-in functionality.
+
+Do not perform unnecessary dependency upgrades or modify package-lock.json without a valid implementation reason.
+
+============================================================
+4. DEVELOPMENT ENVIRONMENT AND SECURITY RESTRICTIONS
+============================================================
+
+The development environment has already been configured using rootless Docker.
+
+Docker context:
+rootless
+
+Container name:
+relay-dev
+
+Container working directory:
+/app
+
+Host project directory:
+/home/niranjanm/main/projects/relay
+
+The existing setup includes:
+
+- Rootless Docker.
+- Read-only container filesystem.
+- Dropped Linux capabilities.
+- no-new-privileges security configuration.
+- Restricted memory and process limits.
+- Persistent node_modules volume.
+- Persistent npm cache volume.
+- Project directory mounted into /app.
+- Localhost-only development port bindings.
+- Disabled npm lifecycle scripts.
+
+These safeguards must remain intact.
+
+Use the existing container for Node.js, npm and Expo commands when required.
+
+Example development command:
+
+docker --context rootless exec -it relay-dev npx expo start --web --port 8081
+
+Important restrictions:
+
+- Do not create a new Docker container.
+- Do not recreate the existing container.
+- Do not modify the Docker security configuration.
+- Do not use privileged containers.
+- Do not use sudo.
+- Do not bypass disabled npm lifecycle scripts.
+- Do not install packages on the host system.
+- Do not modify files outside the project directory.
+- Do not delete Docker volumes.
+- Do not unnecessarily reinstall dependencies.
+- Do not modify existing development safeguards.
+- Do not start unrelated services.
+
+Preserve the existing project configuration unless a specific implementation requirement necessitates a change.
+
+============================================================
+5. UI DESIGN DIRECTION
+============================================================
+
+The application must feature a sleek, futuristic, monochromatic, terminal-inspired emergency utility aesthetic.
+
+It should feel like a professional emergency coordination tool rather than a conventional social media application, generic SaaS dashboard or unnecessarily decorative mobile application.
+
+Use the following design system:
+
+Background:       #000000
+Surface:          #0A0A0A
+Primary text:     #FFFFFF
+Secondary text:   #A3A3A3
+Muted text:       #737373
+Borders:          #303030
+Emergency:        #FF4444
+Warning:          #FBBF24
+Success:          #4ADE80
+
+Primary typography:
+Space Grotesk
+
+Technical typography:
+JetBrains Mono
+
+Icons:
+Lucide outlined icons
+
+Border radius:
+6–8dp
+
+Spacing:
+Consistent 8dp spacing grid
+
+Screen padding:
+Approximately 16dp
+
+Minimum touch target:
+48dp
+
+Use locally bundled fonts. If the specified font assets are unavailable, use suitable system font fallbacks and document this. Do not fetch fonts remotely at runtime.
+
+Design requirements:
+
+- Pure black background throughout the application.
+- Predominantly white typography.
+- Sleek, robotic, highly legible text.
+- Thin borders and consistent separators.
+- Clear visual hierarchy.
+- Minimal decorative elements.
+- Large, easily accessible emergency controls.
+- Minimal colour usage.
+- Reserve red, amber and green for meaningful statuses.
+- Clearly labelled controls.
+- Consistent typography and spacing.
+- High contrast.
+- Minimal typing.
+- Touch-first interaction.
+- Suitable for stressful emergency situations.
+- Suitable for cold environments where users may wear gloves.
+
+Avoid:
+
+- Gradients.
+- Glassmorphism.
+- Excessive shadows.
+- Decorative illustrations.
+- Excessive rounded cards.
+- Unnecessary animations.
+- Excessive badges.
+- Large amounts of explanatory text.
+- Decorative statistics.
+- Fake system status bars.
+- Unnecessary headings.
+- Repeated information.
+- Desktop-style dashboards.
+
+The application must look polished and coherent, but remain practical and lightweight.
+
+============================================================
+6. MOBILE-ONLY RESPONSIVE IMPLEMENTATION
+============================================================
+
+This application is strictly a mobile application.
+
+Even when running through Expo Web on a desktop browser, it must retain its mobile application layout.
+
+The browser version should render a centered mobile-width application rather than expanding into a desktop website.
+
+Desktop browser example:
+
++------------------------------------------------------+
+|                                                      |
+|               +----------------------+               |
+|               |                      |               |
+|               |      RELAY APP       |               |
+|               |                      |               |
+|               |      Mobile UI       |               |
+|               |                      |               |
+|               +----------------------+               |
+|                                                      |
++------------------------------------------------------+
+
+Responsive layout requirements:
+
+- Support compact phones around 320px in width.
+- Support standard mobile widths around 360–430px.
+- Support larger mobile widths around 480px.
+- Account for different screen heights and aspect ratios.
+- Use flexible layouts rather than hardcoded absolute positions.
+- Use Flexbox and useWindowDimensions() where appropriate.
+- Use safe-area insets.
+- Respect Android navigation areas and device notches.
+- Prevent horizontal overflow.
+- Prevent text clipping.
+- Prevent cards and buttons from overlapping.
+- Ensure forms remain usable when the keyboard is displayed.
+- Make screens scrollable where necessary.
+- Ensure bottom navigation does not overlap screen content.
+- Keep primary actions accessible.
+- Keep touch targets large enough on smaller screens.
+- Avoid hardcoding screen heights.
+- Allow typography to scale reasonably.
+- Maintain consistent alignment across phone sizes.
+
+On desktop browsers, constrain the application to an appropriate mobile maximum width, approximately 480px.
+
+Do not implement desktop navigation, desktop sidebars or multi-column desktop layouts.
+
+Do not add a decorative phone frame.
+
+============================================================
+7. APPLICATION NAVIGATION
+============================================================
+
+Use Expo Router.
+
+The four persistent primary tabs are:
+
+Home
+Map
+Activity
+Mesh
+
+Example:
+
++--------------------------------------+
+|    Home     Map     Activity    Mesh |
++--------------------------------------+
+
+Use stack navigation for additional screens.
+
+Required screens:
+
+- Onboarding
+- Home
+- SOS
+- Medical Aid
+- Food & Water
+- Explore Path
+- Find People
+- Shelter
+- Report Hazard
+- Offline Map
+- Community Activity
+- Request Details
+- Mesh Monitor
+- Settings
+
+Settings should be accessible from the Home header.
+
+An active SOS should remain accessible from other application screens.
+
+Shelter and standalone hazard reporting are secondary features. Implement them using existing reusable map and resource components without creating unnecessary independent systems.
+
+============================================================
+8. HOME SCREEN
+============================================================
+
+The Home screen is the primary emergency dashboard.
+
+Approximate layout:
+
++--------------------------------------+
+| RELAY                         [Menu] |
+| Neighbourhood A                      |
+|--------------------------------------|
+| MESH ACTIVE                     82%  |
+| 04 Direct Peers       Last Sync: 12s |
+|--------------------------------------|
+|                                      |
+| +----------------------------------+ |
+| |                                  | |
+| |              SOS                 | |
+| |         Hold to activate         | |
+| |                                  | |
+| +----------------------------------+ |
+|                                      |
+| +---------------+ +----------------+ |
+| | Medical Aid   | | Food & Water   | |
+| +---------------+ +----------------+ |
+|                                      |
+| +---------------+ +----------------+ |
+| | Explore Path  | | Find People    | |
+| +---------------+ +----------------+ |
+|                                      |
+| +---------------+ +----------------+ |
+| | Shelter       | | Report Hazard  | |
+| +---------------+ +----------------+ |
+|                                      |
+| PRIORITY ALERTS                      |
+| Medical Aid Required          HIGH   |
+| Neighbourhood B                      |
+|                           [Respond]  |
+|--------------------------------------|
+|    Home     Map    Activity    Mesh  |
++--------------------------------------+
+
+Required functionality:
+
+- Display the current device identity.
+- Display the current neighbourhood.
+- Display battery information when supported.
+- Display mesh connection status.
+- Display available direct peers.
+- Display an appropriate synchronization status.
+- Provide navigation to all primary actions.
+- Display priority community alerts.
+- Display an active SOS state when applicable.
+- Allow long-press SOS activation.
+- Clearly identify simulated network information in demo mode.
+
+The SOS action should have the strongest visual priority.
+
+The four main actions after SOS are Medical Aid, Food & Water, Explore Path and Find People.
+
+============================================================
+9. SOS FEATURE
+============================================================
+
+Build a complete SOS activation and emergency management interface.
+
+Approximate layout:
+
++--------------------------------------+
+| < Back                         SOS   |
+|--------------------------------------|
+|                                      |
+|                [ ! ]                 |
+|                                      |
+|          DISTRESS SIGNAL ACTIVE      |
+|                                      |
+|           Broadcasting via mesh      |
+|                                      |
+| LOCATION                             |
+| Latitude / Longitude                 |
+| Altitude / Accuracy                  |
+|                                      |
+| Confirmed Acknowledgements: 03       |
+| Helpers Responding: 01               |
+|                                      |
+| [       MUTE AUDIBLE BEACON        ] |
+|                                      |
+| [        CANCEL EMERGENCY          ] |
++--------------------------------------+
+
+Required functionality:
+
+- Long-press SOS activation with visible progress.
+- Haptic confirmation where supported.
+- Create a local SOS record.
+- Capture available GPS coordinates or simulated location.
+- Do not block SOS activation indefinitely while waiting for GPS.
+- Start an audible distress beacon.
+- Allow independent sound muting.
+- Display transmission state.
+- Display mock acknowledgement information.
+- Display mock responding helpers.
+- Allow cancellation.
+- Allow resolution.
+- Update related activity and map information.
+- Persist appropriate SOS state.
+- Maintain an active SOS indicator across the application.
+- Allow an accessible alternative to long-press activation.
+
+Expose a dedicated SOS service with functions such as:
+
+activateSOS()
+cancelSOS()
+resolveSOS()
+muteSOSBeacon()
+unmuteSOSBeacon()
+getActiveSOS()
+
+Separate local alert creation, transmission attempts, acknowledgements and actual assistance states.
+
+Do not imply that actual remote devices or emergency services have been contacted.
+
+============================================================
+10. MEDICAL AID AND FOOD & WATER
+============================================================
+
+Use one shared resource request implementation rather than duplicating the same functionality.
+
+Approximate layout:
+
++--------------------------------------+
+| < Back                   MEDICAL AID |
+|--------------------------------------|
+| [ Request Supplies ] [ Offer Supply ]|
+|                                      |
+| RESOURCE                             |
+| [ First Aid Kit                   v ]|
+|                                      |
+| QUANTITY                             |
+| [ - ]             2            [ + ] |
+|                                      |
+| URGENCY                              |
+| [ Normal ] [ High ] [ Critical ]     |
+|                                      |
+| DROP-OFF LOCATION                    |
+| [ Use Current Location            ] |
+| [ Select From Map                  ] |
+| [ Enter Landmark                   ] |
+|                                      |
+| ADDITIONAL DETAILS                   |
+| [                                  ] |
+|                                      |
+| [        BROADCAST REQUEST         ] |
++--------------------------------------+
+
+Required fields:
+
+- Request or offer mode.
+- Resource category.
+- Resource name or type.
+- Quantity.
+- Unit where applicable.
+- Urgency.
+- Neighbourhood.
+- Drop-off or collection location.
+- Optional GPS coordinates.
+- Optional description.
+
+Support the following local request lifecycle:
+
+OPEN
+  |
+ACCEPTED
+  |
+IN PROGRESS
+  |
+RESOLVED
+
+Also support cancellation and expiry states.
+
+Required functionality:
+
+- Create a new request.
+- Create a resource offer.
+- Display existing requests.
+- View request details.
+- Offer assistance.
+- Accept requests.
+- Update request status.
+- Confirm delivery.
+- Resolve requests.
+- Cancel appropriate requests.
+- Display request history.
+- Display responder information.
+
+All operations should update the local state and corresponding activity feed.
+
+Resource requests must remain distinct from networking delivery status.
+
+============================================================
+11. EXPLORE PATH
+============================================================
+
+Build the exploration workflow.
+
+Required functionality:
+
+- Select an origin.
+- Select a destination.
+- Select landmarks or known routes.
+- Start exploration.
+- Display exploration elapsed time.
+- Display GPS availability.
+- Display an example route preview.
+- Optionally collect actual GPS points while exploration is active.
+- Report exploration outcome.
+- Update route information on the local map.
+- Add an exploration activity entry.
+
+Supported route states:
+
+- Unexplored.
+- Exploring.
+- Reported Clear.
+- Blocked.
+- Hazardous.
+- Aborted.
+
+Example layout:
+
++--------------------------------------+
+| < Back                  EXPLORE PATH |
+|--------------------------------------|
+| FROM: [ Neighbourhood A           ] |
+| TO:   [ Neighbourhood D           ] |
+|                                      |
+| A -------- YOU - - - - - - - D       |
+|                                      |
+| Elapsed: 04:32                       |
+| Location: Available                  |
+|                                      |
+| [         REPORTED CLEAR           ] |
+| [         PATH BLOCKED             ] |
+| [         HAZARD DETECTED          ] |
+| [         ABORT EXPLORATION        ] |
++--------------------------------------+
+
+Do not implement complex pathfinding, turn-by-turn navigation or online mapping.
+
+A community-reported clear path must not be presented as guaranteed safe.
+
+============================================================
+12. FIND PEOPLE
+============================================================
+
+Build a complete proximity-based people-finding interface.
+
+The user should be able to locate participating devices using available shared location information and simulated Bluetooth signal strength.
+
+Approximate layout:
+
++--------------------------------------+
+| < Back                   FIND PEOPLE |
+|--------------------------------------|
+|                                      |
+|          Device A / SOS Sender       |
+|                                      |
+|              .--------.              |
+|           .-'          '-.           |
+|          /    .------.    \          |
+|         |    |    +   |    |         |
+|          \    '------'    /          |
+|           '-.__________.-'           |
+|                                      |
+| SIGNAL STRENGTH                      |
+| [############------]                 |
+|                                      |
+| Strong Signal               -54 dBm  |
+| Trend: Getting closer                |
+|                                      |
+| Sound: ON          Vibration: ON     |
+|                                      |
+| [           STOP SEARCH            ] |
++--------------------------------------+
+
+Required functionality:
+
+- Display discoverable mock devices.
+- Select a target device.
+- Display its last shared location when available.
+- Display location age and accuracy when available.
+- Start mock proximity scanning.
+- Stop mock proximity scanning.
+- Display simulated RSSI.
+- Display signal strength category.
+- Display proximity trend.
+- Adjust beeping cadence according to signal strength.
+- Adjust vibration cadence according to signal strength.
+- Allow sound and vibration to be independently enabled or disabled.
+- Provide a developer-only control to change simulated RSSI.
+- Stop scanning, audio and vibration when the search is cancelled.
+- Clean up all related timers and subscriptions when leaving the screen.
+
+Signal strength categories:
+
+Weak
+Moderate
+Strong
+Very Strong
+
+Example sensory feedback:
+
+Weak:
+Beep........Beep
+Buzz........Buzz
+
+Moderate:
+Beep....Beep
+Buzz....Buzz
+
+Strong:
+Beep.Beep
+Buzz.Buzz
+
+Very Strong:
+Beep-Beep-Beep
+Buzz-Buzz-Buzz
+
+Use a visual signal indicator rather than claiming to provide actual radar or direction detection.
+
+RSSI should not be presented as an exact distance measurement.
+
+Only participating devices can be discovered.
+
+============================================================
+13. SHELTER AND HAZARD REPORTING
+============================================================
+
+Shelter functionality:
+
+- Display known shelters.
+- Display shelter location.
+- Display capacity.
+- Display occupancy.
+- Display availability.
+- Display available resources.
+- Report a new shelter.
+- Update shelter information locally.
+- Display shelters on the map.
+
+Hazard functionality:
+
+- Select hazard category.
+- Specify location or landmark.
+- Specify severity.
+- Enter optional notes.
+- Submit a local hazard report.
+- Display hazards on the map.
+- Create associated activity entries.
+
+Use shared forms, location selectors and map components.
+
+Keep these implementations lightweight.
+
+============================================================
+14. OFFLINE MAP
+============================================================
+
+Build a local schematic map using React Native SVG.
+
+Do not integrate Google Maps, Mapbox, external tile services or online routing.
+
+Approximate layout:
+
++--------------------------------------+
+| OFFLINE MAP                    [+][-]|
+|--------------------------------------|
+|                                      |
+|       ????? UNEXPLORED ?????          |
+|                                      |
+| [A]==============[B]                 |
+|  |                |                  |
+|  |              [SOS]                |
+|  |                |                  |
+| [YOU]------------[C]------[D]        |
+|                   X        |         |
+|                 Hazard   Shelter     |
+|                                      |
+|--------------------------------------|
+| === Reported Clear                   |
+| --- Unverified                       |
+|  X  Hazard                           |
+|--------------------------------------|
+| [ Explore Path ]   [ Report Hazard ] |
+|--------------------------------------|
+|    Home     Map    Activity    Mesh  |
++--------------------------------------+
+
+Required map elements:
+
+- Neighbourhoods.
+- Landmarks.
+- Device locations that have been shared.
+- Reported clear paths.
+- Unverified paths.
+- Blocked paths.
+- SOS markers.
+- Resource collection points.
+- Shelter markers.
+- Hazard markers.
+
+Required functionality:
+
+- Render a realistic seeded schematic map.
+- Basic pan and zoom.
+- Marker selection.
+- Marker detail display.
+- Map legend.
+- Update path status after exploration reports.
+- Update markers after locally created SOS, shelter, hazard and resource records.
+- Distinguish between available GPS information and manually entered landmarks.
+- Display freshness or age where relevant.
+
+Do not fabricate detailed geographic terrain.
+
+Clearly identify schematic mapping where a real basemap is unavailable.
+
+============================================================
+15. COMMUNITY ACTIVITY
+============================================================
+
+The Activity tab represents the structured community coordination system.
+
+Required filters:
+
+- All.
+- Urgent.
+- Mine.
+- Open.
+- In Progress.
+- Resolved.
+
+Approximate layout:
+
++--------------------------------------+
+| COMMUNITY ACTIVITY                   |
+|--------------------------------------|
+| [ All ] [ Urgent ] [ Mine ]          |
+|                                      |
+| +----------------------------------+ |
+| | CRITICAL / MEDICAL AID           | |
+| | Neighbourhood B                  | |
+| | 2 First Aid Kits                 | |
+| | Status: OPEN                     | |
+| |                    [ Offer Help ]| |
+| +----------------------------------+ |
+|                                      |
+| +----------------------------------+ |
+| | FOOD & WATER                     | |
+| | Neighbourhood C                  | |
+| | Status: IN PROGRESS              | |
+| |                      [ Details ] | |
+| +----------------------------------+ |
+|--------------------------------------|
+|    Home     Map    Activity    Mesh  |
++--------------------------------------+
+
+Every request card should show:
+
+- Request category.
+- Urgency.
+- Neighbourhood.
+- Request summary.
+- Quantity where applicable.
+- Request age.
+- Request status.
+- Relevant response action.
+
+Request detail screens should show full information, location, current status, responders and available actions.
+
+Display meaningful empty states when no matching records exist.
+
+============================================================
+16. MESH MONITOR
+============================================================
+
+Build a complete mesh monitoring interface powered exclusively by the mock transport.
+
+Approximate layout:
+
++--------------------------------------+
+| MESH NETWORK            SIMULATION   |
+|--------------------------------------|
+|                                      |
+|          [B]--------[C]               |
+|           |          |               |
+|         [YOU]------ [D]----[E]       |
+|           |                          |
+|          [F]--------[G]               |
+|                                      |
+|--------------------------------------|
+| Direct Peers                     3   |
+| Known Nodes                      7   |
+| Messages Relayed               142   |
+| Pending Transmissions            2   |
+|--------------------------------------|
+| NETWORK ACTIVITY                     |
+|                                      |
+| SOS       A -> B -> C     Confirmed  |
+| MEDICAL   D -> A          Received   |
+| PATH      F -> A -> B     Relayed    |
+|--------------------------------------|
+|    Home     Map    Activity    Mesh  |
++--------------------------------------+
+
+Display:
+
+- Connection status.
+- Transport mode.
+- Direct peers.
+- Known nodes.
+- Pending transmissions.
+- Mock acknowledgements.
+- Mock relay events.
+- Last synchronization.
+- Network topology.
+- Recent network activity.
+
+Use React Native SVG for topology visualization.
+
+Add developer-only simulation controls for:
+
+- Connecting and disconnecting the mock transport.
+- Changing peer availability.
+- Simulating discovered peers.
+- Simulating lost peers.
+- Simulating incoming messages.
+- Simulating acknowledgements.
+- Changing proximity signal strength.
+
+Do not implement an actual networking protocol.
+
+Do not present mock metrics as verified real-world network statistics.
+
+============================================================
+17. ONBOARDING AND SETTINGS
+============================================================
+
+Onboarding should be short and functional.
+
+Include:
+
+- Device alias or user name.
+- Neighbourhood selection.
+- Explanation of location permissions.
+- Explanation of notification permissions.
+- Basic preference setup.
+
+Do not introduce online authentication.
+
+Settings should contain:
+
+- Device identity.
+- Neighbourhood.
+- Sound preferences.
+- Vibration preferences.
+- Location permissions and preferences.
+- Notification preferences.
+- Battery information.
+- Power-saving preference.
+- Current transport mode.
+- Demo data status.
+- Developer simulation controls when demo mode is enabled.
+
+Display unsupported device capabilities gracefully.
+
+============================================================
+18. AUDIO AND HAPTIC SERVICES
+============================================================
+
+Create centralized, reusable services for audio and vibration functionality.
+
+Suggested haptic service functions:
+
+vibrateConfirmation()
+vibrateWarning()
+vibrateEmergency()
+startProximityVibration()
+updateProximityVibration(signalStrength)
+stopProximityVibration()
+stopAllVibrations()
+
+Suggested audio service functions:
+
+playConfirmationSound()
+playWarningSound()
+startSOSBeacon()
+stopSOSBeacon()
+startProximityBeeping()
+updateProximityBeeping(signalStrength)
+stopProximityBeeping()
+stopAllAudio()
+
+Use:
+
+- expo-haptics
+- expo-audio
+- React Native Vibration API
+
+Required behaviour:
+
+SOS activation:
+Strong confirmation vibration.
+
+Incoming mock SOS:
+Distinct emergency vibration and optional sound.
+
+SOS acknowledgement:
+Short confirmation feedback.
+
+Find People:
+Adaptive beeping and vibration frequency based on simulated signal strength.
+
+Request creation and resolution:
+Short confirmation feedback.
+
+Hazard notification:
+Distinct warning feedback.
+
+Mesh connection changes:
+Optional subtle feedback.
+
+Respect all user preferences.
+
+Do not leave persistent audio running unnecessarily.
+
+Clean up intervals, timeouts, event listeners and audio resources.
+
+Handle unavailable audio, vibration or browser functionality safely.
+
+Browser functionality should degrade gracefully without crashing the application.
+
+Use locally bundled audio assets or simple supported playback functionality. Do not depend on remote audio files.
+
+============================================================
+19. LOCATION SERVICE
+============================================================
+
+Create a dedicated location service.
+
+Expose simple functions:
+
+requestLocationPermission()
+getCurrentLocation()
+getLastKnownLocation()
+startLocationTracking()
+stopLocationTracking()
+getLocationStatus()
+
+Use expo-location where supported.
+
+Define a simple location type:
+
+interface LocationData {
+  latitude: number;
+  longitude: number;
+  altitude?: number;
+  accuracy?: number;
+  timestamp: number;
+}
+
+Required behaviour:
+
+- Support real device location where appropriate.
+- Support deterministic mock coordinates in demo mode.
+- Handle permission denial.
+- Handle unavailable GPS.
+- Handle unavailable altitude.
+- Handle stale location data.
+- Handle browser-specific limitations.
+- Allow manual landmark-based locations.
+- Avoid unnecessary continuous GPS usage.
+- Stop tracking after exploration or explicit cancellation.
+- Never block emergency request creation indefinitely while obtaining location.
+
+Keep the location service independent of screen components.
+
+============================================================
+20. ADDITIONAL DEVICE SERVICES
+============================================================
+
+Expose simple device functionality through centralized services where applicable.
+
+Battery service:
+
+getBatteryLevel()
+getBatteryStatus()
+isLowPowerMode()
+subscribeToBatteryUpdates()
+
+Notification service:
+
+requestNotificationPermission()
+showEmergencyNotification()
+showRequestNotification()
+scheduleLocalNotification()
+cancelNotification()
+
+Identity service:
+
+getDeviceIdentity()
+createDeviceIdentity()
+updateDeviceIdentity()
+
+Use existing packages and platform APIs.
+
+Do not implement remote push notification infrastructure.
+
+Do not assume all browser capabilities are available.
+
+Where capabilities are unavailable, expose an appropriate unavailable state or safe fallback.
+
+============================================================
+21. NETWORKING ABSTRACTION AND BLE INTEGRATION
+============================================================
+
+The actual BLE mesh engine will be implemented by another developer.
+
+Create a lightweight, documented networking abstraction.
+
+Architecture:
+
+APPLICATION UI
+       |
+APPLICATION SERVICES
+       |
+SHARED MESH INTERFACE
+       |
+       +----------+-----------+
+       |          |           |
+     Mock      WebSocket     BLE
+  Implemented  Placeholder  Placeholder
+
+Implement only the Mock transport during this phase.
+
+The WebSocket and BLE implementations must remain clearly exposed integration points.
+
+Create a simple transport interface similar to the following:
+
+interface MeshTransport {
+  initialize(): Promise<void>;
+  start(): Promise<void>;
+  stop(): Promise<void>;
+
+  broadcast(message: MeshMessage): Promise<void>;
+  sendTo(peerId: string, message: MeshMessage): Promise<void>;
+
+  acknowledge(messageId: string): Promise<void>;
+
+  getPeers(): Promise<Peer[]>;
+  getStatus(): Promise<MeshStatus>;
+
+  startDiscovery(): Promise<void>;
+  stopDiscovery(): Promise<void>;
+
+  startProximityScan(peerId: string): Promise<void>;
+  stopProximityScan(): Promise<void>;
+
+  onMessage(
+    callback: (message: MeshMessage) => void
+  ): () => void;
+
+  onPeerUpdate(
+    callback: (peers: Peer[]) => void
+  ): () => void;
+
+  onSignalUpdate(
+    callback: (data: SignalData) => void
+  ): () => void;
+
+  onAcknowledgement(
+    callback: (messageId: string) => void
+  ): () => void;
+
+  onStatusChanged(
+    callback: (status: MeshStatus) => void
+  ): () => void;
+
+  onError(
+    callback: (error: MeshError) => void
+  ): () => void;
+}
+
+Define simple data types for:
+
+- MeshMessage.
+- Peer.
+- MeshStatus.
+- SignalData.
+- MeshError.
+
+A mesh message should contain a stable ID, sender ID, message type, timestamp, priority and serializable payload. Include optional recipient ID and expiration where useful.
+
+Do not introduce complex generic event systems, advanced conditional types or overly complicated message abstractions.
+
+The networking interface should be easy for the BLE developer to understand and implement.
+
+Required implementation rules:
+
+- The frontend must not directly depend on BLE-specific APIs.
+- The frontend must not directly depend on WebSocket-specific APIs.
+- UI screens communicate through application services.
+- Application services communicate through MeshTransport.
+- The mock transport should support local simulation of incoming and outgoing events.
+- Event subscriptions must return cleanup functions.
+- Unsupported transports must explicitly report that they are unavailable.
+- Do not silently return fake successful transmissions from unimplemented transports.
+- Do not automatically fall back to mock mode when native BLE is selected.
+- Expose transport availability and capability information.
+- Document the integration expectations.
+
+Important distinction:
+
+A successful broadcast function call should represent local acceptance for transmission, not necessarily confirmed delivery to another device.
+
+The networking developer should eventually be able to replace the mock transport with a real transport without modifying the UI.
+
+============================================================
+22. APPLICATION SERVICES
+============================================================
+
+Expose application-level functions that hide transport-specific details from screens.
+
+Examples:
+
+sos.activate()
+sos.cancel()
+sos.resolve()
+
+requests.create()
+requests.offer()
+requests.accept()
+requests.update()
+requests.resolve()
+requests.cancel()
+requests.getAll()
+requests.getById()
+
+exploration.start()
+exploration.stop()
+exploration.reportResult()
+exploration.getPaths()
+
+people.startSearch()
+people.stopSearch()
+people.getNearbyDevices()
+
+shelters.create()
+shelters.update()
+shelters.getAll()
+
+hazards.report()
+hazards.update()
+hazards.getAll()
+
+These are examples of the desired straightforward service interface.
+
+Use clean function names and simple input/output types.
+
+Adapt the exact function names to the actual architecture where necessary, but keep the overall interface easy to integrate.
+
+Do not create unnecessary service layers that simply forward calls without adding meaningful behaviour.
+
+============================================================
+23. DUMMY DATA REQUIREMENTS
+============================================================
+
+Create a centralized dummy data system that realistically demonstrates the complete application.
+
+Do not hardcode dummy records inside individual UI components.
+
+Create a coherent emergency response scenario involving approximately:
+
+- 4–5 neighbourhoods.
+- 8–12 devices.
+- 10–15 resource requests.
+- 2–3 SOS alerts.
+- 6–10 paths.
+- 6–8 landmarks.
+- 3–4 shelters.
+- 3–5 hazard reports.
+- 15–25 network events.
+- Shared location records.
+- Simulated proximity measurements.
+
+Dummy data should include:
+
+- Different neighbourhoods.
+- Different resource categories.
+- Different urgency levels.
+- Open requests.
+- Accepted requests.
+- In-progress requests.
+- Resolved requests.
+- Active and resolved emergency alerts.
+- Connected and disconnected devices.
+- Different signal strength values.
+- Pending transmissions.
+- Confirmed acknowledgements.
+- Clear, blocked and unverified routes.
+- Shelter availability.
+- Hazard severity.
+- Consistent location coordinates.
+- Example resource delivery scenarios.
+
+All relationships between seeded entities must be consistent.
+
+For example:
+
+A request associated with a particular neighbourhood must reference an existing neighbourhood.
+
+A route must reference existing landmarks.
+
+A network event must reference existing dummy nodes.
+
+Avoid arbitrary inconsistent data.
+
+The application must support both an empty initial state and an explicitly seeded demo state.
+
+============================================================
+24. DUMMY DATA SEEDING SCRIPTS
+============================================================
+
+Create simple development-time scripts to seed and clear dummy data.
+
+Suggested structure:
+
+scripts/
+  seed-demo.mjs
+  clear-demo.mjs
+
+Expose them through package.json:
+
+{
+  "scripts": {
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "clear:demo": "node scripts/clear-demo.mjs"
+  }
+}
+
+Usage:
+
+npm run seed:demo
+npm run clear:demo
+
+Docker usage:
+
+docker --context rootless exec relay-dev npm run seed:demo
+
+docker --context rootless exec relay-dev npm run clear:demo
+
+Implementation requirements:
+
+- Generate or materialize local dummy data fixtures.
+- Maintain explicit demo mode configuration.
+- Allow the application to hydrate the generated fixtures into its local storage.
+- Ensure seeding is idempotent.
+- Use stable dummy identifiers.
+- Prevent duplicate records across repeated seeding.
+- Prevent duplicate records across application refreshes.
+- Mark seeded records as originating from demo data.
+- Do not overwrite real user-created records.
+- Clear only seeded records when running the clear command.
+- Ensure previous seeded data is cleared from application storage on the next startup or synchronization when demo mode is disabled.
+- Do not delete unrelated user data.
+- Do not automatically enable dummy data in production builds.
+- Ensure the mock transport behaves coherently with the seeded scenario.
+
+Important:
+
+A Node.js script running inside Docker cannot directly access an individual browser's IndexedDB or an Android application's private SQLite database.
+
+Therefore, use the script to generate fixture data and explicit seed configuration. Let the application hydrate or clear the appropriate records through its storage abstraction.
+
+The seed and clear scripts are development utilities, not automated testing scripts.
+
+Document exact usage and behaviour in README.md and FRONTEND_PROGRESS.md.
+
+============================================================
+25. STATE MANAGEMENT
+============================================================
+
+Use Zustand for application state.
+
+Suggested state separation:
+
+- User and neighbourhood.
+- Requests.
+- SOS.
+- Map data.
+- Exploration.
+- Mesh status and peers.
+- Settings.
+- Proximity search.
+
+Example structure:
+
+src/store/
+  userStore.ts
+  requestStore.ts
+  sosStore.ts
+  mapStore.ts
+  meshStore.ts
+  settingsStore.ts
+
+Keep state management simple.
+
+Requirements:
+
+- Straightforward actions.
+- Straightforward selectors.
+- Avoid unnecessarily global state.
+- Use local component state for purely local UI interactions.
+- Avoid duplicating the same records across multiple stores without need.
+- Avoid complex synchronization machinery.
+- Keep state updates predictable and understandable.
+- Update relevant screens when local data changes.
+
+Use simple data types and ordinary TypeScript interfaces.
+
+============================================================
+26. LOCAL DATA PERSISTENCE
+============================================================
+
+Keep persistence behind a small storage abstraction.
+
+Suggested structure:
+
+src/storage/
+  index.ts
+  storage.native.ts
+  storage.web.ts
+  types.ts
+
+Use:
+
+- expo-sqlite for native Android.
+- IndexedDB for web.
+
+Keep implementations straightforward.
+
+Persist appropriate:
+
+- User identity.
+- Neighbourhood.
+- Settings.
+- Requests and responses.
+- SOS records.
+- Exploration reports.
+- Paths.
+- Hazards.
+- Shelters.
+- Demo state.
+- Relevant mock application records.
+
+Requirements:
+
+- Restore appropriate state after application restart.
+- Restore appropriate state after browser refresh.
+- Handle storage failures gracefully.
+- Avoid unnecessary database complexity.
+- Avoid introducing an ORM.
+- Keep platform-specific implementations separate.
+- Do not import unsupported native-only storage modules into the web bundle.
+
+Separate business state from transmission state.
+
+For example:
+
+Business state:
+OPEN, ACCEPTED, IN_PROGRESS, RESOLVED, CANCELLED.
+
+Transmission state:
+QUEUED, TRANSMITTED, ACKNOWLEDGED, UNCONFIRMED, FAILED.
+
+Do not treat a successfully created local request as proof of actual remote delivery.
+
+============================================================
+27. RECOMMENDED PROJECT STRUCTURE
+============================================================
+
+Inspect and adapt the existing project structure. Do not unnecessarily reorganize working Expo configuration.
+
+Suggested structure:
+
+relay/
+  app/
+    _layout.tsx
+    (tabs)/
+      _layout.tsx
+      index.tsx
+      map.tsx
+      activity.tsx
+      mesh.tsx
+    sos.tsx
+    medical.tsx
+    food.tsx
+    explore.tsx
+    people.tsx
+    shelter.tsx
+    hazard.tsx
+    settings.tsx
+    onboarding.tsx
+    request/
+      [id].tsx
+
+  src/
+    components/
+      common/
+      requests/
+      maps/
+      mesh/
+
+    features/
+      sos/
+      requests/
+      exploration/
+      proximity/
+
+    services/
+      audio.ts
+      haptics.ts
+      location.ts
+      battery.ts
+      notifications.ts
+      requests.ts
+      sos.ts
+
+    store/
+
+    storage/
+
+    mesh/
+      index.ts
+      interface.ts
+      types.ts
+      transports/
+        mock/
+          index.ts
+        websocket/
+          index.ts
+        ble/
+          index.ts
+
+    theme/
+
+    types/
+
+    data/
+      demo/
+
+  scripts/
+    seed-demo.mjs
+    clear-demo.mjs
+
+  assets/
+    fonts/
+    audio/
+
+  simulation/
+
+  BUILD_PLAN.md
+  FRONTEND_PROGRESS.md
+  README.md
+
+This is a guideline rather than a requirement to create unnecessary files.
+
+Do not create empty components, empty feature directories or meaningless abstractions only to match this structure.
+
+============================================================
+28. REUSABLE COMPONENTS
+============================================================
+
+Create shared reusable UI components for frequently repeated interface patterns.
+
+Suggested components:
+
+- ScreenContainer
+- ScreenHeader
+- MeshStatusStrip
+- StatusBadge
+- SOSButton
+- ActionTile
+- PrimaryButton
+- SecondaryButton
+- RequestCard
+- ResourceRequestForm
+- QuantityStepper
+- UrgencySelector
+- LocationSelector
+- SectionHeader
+- SignalMeter
+- ProximityIndicator
+- NetworkGraph
+- MapMarker
+- MapLegend
+- EmptyState
+- ErrorState
+- ActiveSOSBanner
+
+Requirements:
+
+- Consistent visual design using shared theme constants.
+- Straightforward component props.
+- Reusable layouts.
+- Avoid duplicated resource request forms.
+- Avoid unnecessary abstractions.
+- Avoid overly generic component factories.
+- Avoid excessively nested wrapper components.
+- Separate presentation from feature functionality.
+
+============================================================
+29. CODE QUALITY AND SIMPLICITY
+============================================================
+
+The code must be simple, robust, readable and modular.
+
+TypeScript requirements:
+
+- Use normal interfaces.
+- Use normal type aliases.
+- Use straightforward function signatures.
+- Use simple explicit data models.
+- Avoid advanced TypeScript patterns.
+- Avoid complex generics.
+- Avoid conditional types.
+- Avoid excessive abstraction.
+- Avoid complicated type-level programming.
+- Avoid elaborate class hierarchies.
+- Avoid difficult-to-understand utility types.
+- Avoid using any merely to bypass typing problems.
+
+Architecture requirements:
+
+- Prefer small focused components.
+- Keep related functionality together.
+- Separate screens, components, services, storage and networking interfaces.
+- Avoid massive all-in-one screen files.
+- Avoid unnecessary design patterns.
+- Avoid premature abstractions.
+- Avoid repeated logic.
+- Avoid unnecessary dependencies.
+- Use descriptive names.
+- Write comments only where they explain non-obvious behaviour or future integration requirements.
+
+Runtime robustness requirements:
+
+- Handle missing data.
+- Handle empty collections.
+- Handle invalid request identifiers.
+- Handle unsupported device APIs.
+- Handle permission denial.
+- Handle unavailable location.
+- Handle disconnected mock transports.
+- Handle storage failures.
+- Handle repeated button presses.
+- Handle invalid form inputs.
+- Clean up timers.
+- Clean up subscriptions.
+- Clean up audio and vibration resources.
+- Avoid unsupported native imports on Expo Web.
+
+Do not overengineer the application.
+
+The target is a maintainable hackathon/MVP frontend that other developers can easily understand and extend.
+
+============================================================
+30. MANUAL CODE REVIEW AND VALIDATION RESTRICTIONS
+============================================================
+
+After completing the implementation, manually review all relevant source code.
+
+Do not create automated testing suites.
+
+Do not create automated test execution scripts.
+
+Do not introduce Jest, Vitest, Playwright, Maestro or other testing infrastructure.
+
+Do not execute automated test suites, linting suites, type-checking scripts or browser automation unless separately requested.
+
+Perform a thorough manual review of:
+
+- Imports and exports.
+- Navigation routes.
+- Component references.
+- State updates.
+- Request lifecycle transitions.
+- Null and undefined handling.
+- Platform-specific code.
+- Browser compatibility.
+- Native compatibility assumptions.
+- Timer cleanup.
+- Event subscription cleanup.
+- Audio resource cleanup.
+- Vibration cleanup.
+- Layout overflow risks.
+- Mobile responsiveness.
+- Hardcoded values.
+- Dummy data consistency.
+- Seed script behaviour.
+- Local storage implementation.
+- Unimplemented integration points.
+- Unnecessary dependencies.
+- Duplicate functionality.
+- Excessive code complexity.
+- Naming consistency.
+- Theme consistency.
+- Security and permission handling.
+
+Fix issues identified during the manual review.
+
+Do not claim that runtime functionality has been tested if it has not actually been executed and observed.
+
+Document the difference between implemented functionality, manually reviewed code and runtime-verified behaviour.
+
+The seed and clear scripts are expressly allowed because they are development utilities rather than test scripts.
+
+============================================================
+31. FRONTEND_PROGRESS.MD
+============================================================
+
+At the end of the implementation, create:
+
+/home/niranjanm/main/projects/relay/FRONTEND_PROGRESS.md
+
+This document must describe the actual implemented frontend, not merely repeat the intended build plan.
+
+Include the following sections:
+
+# Frontend Implementation Progress
+
+## 1. Implementation Summary
+
+Describe the current frontend implementation.
+
+## 2. Completed Screens
+
+List every implemented screen and its status.
+
+## 3. Implemented Frontend Functionality
+
+Describe actual working local workflows and interactions.
+
+## 4. Dummy Data
+
+Describe:
+- Data entities.
+- Number of records.
+- Scenario.
+- Relationships.
+- Fixture locations.
+
+## 5. Development Scripts
+
+Document:
+- seed:demo
+- clear:demo
+- Exact commands.
+- Expected behaviour.
+- How fixture hydration works.
+- How demo data is cleared.
+
+## 6. Exposed Networking Interfaces
+
+Document:
+- Exact file locations.
+- Function names.
+- Input parameters.
+- Return values.
+- Events.
+- Current mock behaviour.
+- Future integration expectations.
+
+## 7. BLE Integration Instructions
+
+Explain how the actual BLE developer should integrate the native networking implementation.
+
+Identify:
+- The MeshTransport contract.
+- Required callbacks.
+- Required status information.
+- Data types.
+- Where the native module should connect.
+- How the transport is selected.
+- Which parts remain unimplemented.
+
+## 8. WebSocket Integration Instructions
+
+Explain how a future Docker-based networking simulator can connect to the application.
+
+Do not implement that simulator.
+
+## 9. GPS and Location Interfaces
+
+Document exposed location services and platform behaviour.
+
+## 10. Audio and Haptic Services
+
+Document available feedback functions, proximity behaviour and platform limitations.
+
+## 11. State Management and Persistence
+
+Explain how Zustand and local storage are structured.
+
+## 12. Important Files and Directories
+
+Provide a concise implementation-oriented repository guide.
+
+## 13. Browser and Native Compatibility
+
+Identify platform-specific implementations and unsupported capabilities.
+
+## 14. Known Limitations
+
+Be explicit about:
+- Mock networking.
+- Unimplemented BLE.
+- Unimplemented WebSocket transport.
+- Browser limitations.
+- Unsupported device capabilities.
+- Any incomplete functionality.
+- Any features not runtime-tested.
+
+## 15. Pending Implementation
+
+List real networking and other remaining integration tasks.
+
+## 16. Manual Review Findings
+
+Describe what was manually reviewed, issues identified and corrections made.
+
+Do not claim successful implementation of functionality that was only planned or exposed as a placeholder.
+
+============================================================
+32. README.MD
+============================================================
+
+Update the existing README.md.
+
+README.md must remain focused on development and repository usage.
+
+Do not convert it into a marketing page.
+
+Do not unnecessarily duplicate BUILD_PLAN.md.
+
+Preserve relevant existing Docker and security instructions.
+
+Include:
+
+- Short project description.
+- Technology stack.
+- Existing development environment.
+- Docker container information.
+- Development prerequisites.
+- How to start Expo Web.
+- How to seed demo data.
+- How to clear demo data.
+- Current implemented functionality.
+- Repository structure.
+- Important source files.
+- Mock networking usage.
+- Browser and native compatibility notes.
+- Native BLE integration status.
+- References to BUILD_PLAN.md and FRONTEND_PROGRESS.md.
+
+Include exact commands appropriate for the existing Docker environment.
+
+Example:
+
+docker --context rootless exec -it relay-dev npx expo start --web --port 8081
+
+docker --context rootless exec relay-dev npm run seed:demo
+
+docker --context rootless exec relay-dev npm run clear:demo
+
+Document any required restart or refresh behaviour after changing demo seed configuration.
+
+============================================================
+33. IMPLEMENTATION ORDER
+============================================================
+
+Follow this approximate implementation sequence:
+
+1. Read BUILD_PLAN.md, README.md and package.json.
+2. Inspect the existing application structure.
+3. Understand existing dependencies and platform constraints.
+4. Define the shared theme.
+5. Implement the mobile-only responsive application container.
+6. Implement reusable UI components.
+7. Configure Expo Router navigation.
+8. Define straightforward application data types.
+9. Implement local storage adapters.
+10. Implement Zustand stores.
+11. Implement the centralized dummy data system.
+12. Implement seed and clear scripts.
+13. Define the MeshTransport interface.
+14. Implement the mock networking transport.
+15. Create BLE and WebSocket integration placeholders.
+16. Implement location services.
+17. Implement audio and haptic services.
+18. Implement battery and notification services where appropriate.
+19. Implement the Home screen.
+20. Implement SOS.
+21. Implement Medical Aid and Food & Water.
+22. Implement Explore Path.
+23. Implement Find People.
+24. Implement the offline map.
+25. Implement Shelter and Hazard features.
+26. Implement Community Activity and Request Details.
+27. Implement the Mesh Monitor.
+28. Implement Settings and Onboarding.
+29. Review layout alignment and responsive structure.
+30. Manually review the complete implementation.
+31. Correct issues identified during review.
+32. Create FRONTEND_PROGRESS.md.
+33. Update README.md.
+
+Keep the application coherent throughout implementation.
+
+Prioritize the original five emergency actions and complete local workflows before optional enhancements.
+
+============================================================
+34. EXPLICITLY OUT OF SCOPE
+============================================================
+
+Do not implement:
+
+- Actual BLE mesh communication.
+- Native BLE scanning engines.
+- Native BLE advertising engines.
+- GATT communication engines.
+- Actual multi-hop networking algorithms.
+- Production message forwarding.
+- Production packet encoding and fragmentation.
+- WebSocket servers.
+- Docker-based mesh simulation.
+- Centralized backend infrastructure.
+- Cloud services.
+- Firebase.
+- Supabase.
+- AWS integrations.
+- Online authentication.
+- Conventional chat.
+- External map services.
+- Online navigation.
+- Production security protocols for networking.
+- Automated testing infrastructure.
+- Unnecessary package installation.
+- APK generation during this implementation phase.
+- Unrequested advanced features.
+
+Expose integration points where appropriate.
+
+Do not implement fake functionality merely to make an incomplete feature appear complete.
+
+============================================================
+35. DEFINITION OF DONE
+============================================================
+
+The implementation is complete when:
+
+- All required frontend screens have been implemented.
+- The application follows the pure black monochromatic design system.
+- The application has a polished and consistent mobile appearance.
+- Layouts are responsive across different mobile widths and heights.
+- Desktop browser rendering retains a mobile-width layout.
+- Expo Web compatibility is preserved.
+- Android compatibility is preserved at the source-code level.
+- Navigation is correctly organized.
+- SOS activation and local management are implemented.
+- Medical Aid and Food & Water workflows are implemented.
+- Explore Path workflows are implemented.
+- Find People includes adaptive mock proximity feedback.
+- Audio and vibration services exist.
+- Location services exist.
+- Offline schematic map functionality exists.
+- Community Activity and Request Details exist.
+- Mesh Monitor exists.
+- Local mock networking functionality is exposed.
+- Networking-related metrics are identified as simulated.
+- Future BLE integration points are documented.
+- Future WebSocket integration points are documented.
+- Local persistence is implemented.
+- Dummy data is centralized.
+- Dummy data can be explicitly seeded.
+- Dummy data can be explicitly cleared.
+- Seeded records remain internally consistent.
+- User-created records are not unnecessarily overwritten or deleted.
+- Code is simple and modular.
+- Unsupported browser/device functionality is handled gracefully.
+- Timers and subscriptions are properly cleaned up.
+- No unnecessary dependencies have been introduced.
+- No actual networking backend has been implemented.
+- No automated test scripts have been created.
+- Manual source-code review has been completed.
+- Issues found during manual review have been addressed.
+- FRONTEND_PROGRESS.md accurately describes the implementation.
+- README.md contains development-related documentation.
+- Existing Docker safeguards remain unchanged.
+
+============================================================
+36. FINAL INSTRUCTIONS
+============================================================
+
+Prioritize quality, consistency, simplicity and completeness of the frontend.
+
+Do not blindly generate a large number of unnecessarily abstract files.
+
+Do not overengineer TypeScript.
+
+Do not create complex architectural patterns that make the application difficult to understand.
+
+Do not introduce unnecessary dependencies.
+
+Do not silently expand the implementation scope.
+
+Reuse components and functionality wherever appropriate.
+
+Ensure that the complete application looks like one cohesive mobile product.
+
+The most important architectural requirement is that the actual BLE networking implementation can be integrated later through clearly documented, simple interfaces without rewriting frontend screens.
+
+The most important UI requirement is a polished, pure-black, monochromatic emergency coordination application that works across different mobile phone dimensions while remaining testable through Expo Web.
+
+Implement the frontend, document everything accurately, manually review the code, fix identified issues and stop after completing the requested frontend scope.

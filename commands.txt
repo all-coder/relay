@@ -1,0 +1,81 @@
+# 1. Navigate to the project
+cd /home/niranjanm/main/projects/relay
+
+# 2. Create persistent dependency volumes
+docker --context rootless volume create relay-node-modules
+docker --context rootless volume create relay-npm-cache
+
+# 3. Create the restricted rootless Docker container
+docker --context rootless run -d \
+  --name relay-dev \
+  --init \
+  --user 0:0 \
+  --cap-drop ALL \
+  --security-opt no-new-privileges:true \
+  --read-only \
+  --memory 4g \
+  --memory-swap 4g \
+  --pids-limit 512 \
+  --network bridge \
+  --tmpfs /tmp:rw,nosuid,nodev,size=1g \
+  -e HOME=/tmp \
+  -e NPM_CONFIG_CACHE=/npm-cache \
+  -v "$(pwd):/app:rw" \
+  -v relay-node-modules:/app/node_modules \
+  -v relay-npm-cache:/npm-cache \
+  -p 127.0.0.1:8081:8081 \
+  -p 127.0.0.1:8080:8080 \
+  -w /app \
+  node:24-bookworm \
+  sleep infinity
+
+# 4. Execute the project setup inside the container
+docker --context rootless exec -i relay-dev bash -se <<'CONTAINER'
+
+cd /app
+
+# Disable npm lifecycle scripts
+export npm_config_ignore_scripts=true
+
+# Initialize Expo with TypeScript and Expo Router
+TEMP_DIR=$(mktemp -d)
+npx --yes --ignore-scripts create-expo-app@latest "$TEMP_DIR/relay" \
+  --template default --no-install
+
+cp -a "$TEMP_DIR/relay/." /app/
+
+# Persist the ignore-scripts security setting
+npm config set ignore-scripts true --location=project
+npm install --ignore-scripts
+
+# Install Expo-compatible dependencies
+npx expo install \
+  react-dom react-native-web @expo/metro-runtime \
+  expo-dev-client react-native-svg expo-font \
+  expo-audio expo-haptics expo-notifications \
+  expo-battery expo-location expo-crypto expo-sqlite \
+  --npm -- --ignore-scripts
+
+# Install additional dependencies
+npm install --ignore-scripts zustand lucide-react-native ws
+
+# Create additional project directories
+mkdir -p src/{components,services,store,storage,theme,types}
+mkdir -p src/mesh/transports/{mock,websocket,ble}
+mkdir -p simulation assets/fonts
+
+# Verify and audit dependencies
+npm config get ignore-scripts
+npm ls --depth=0
+npm audit || echo "Review audit findings"
+npm audit --omit=dev || echo "Review production audit findings"
+npm audit signatures || echo "Review signature verification findings"
+CI=1 npx expo install --check
+
+CONTAINER
+
+# 5. Enter the development container
+docker --context rootless exec -it relay-dev bash
+
+# 6. Start Expo Web (inside the container)
+npx expo start --web --port 8081

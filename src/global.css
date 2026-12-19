@@ -1,0 +1,10 @@
+html, body, #root { margin: 0; height: 100%; min-height: 100%; background: #000; }
+#root { display: flex; flex-direction: column; }
+body { overscroll-behavior: none; }
+:root {
+  color-scheme: dark;
+  --font-display: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-rounded: system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+}
