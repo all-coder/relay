@@ -1,6 +1,6 @@
 # RELAY
 
-An Expo / React Native app for offline emergency and community coordination. Coordination records live on each device. It includes a local mock and a Docker-backed WebSocket hop simulator; physical BLE and emergency-service connections are not implemented.
+An Expo / React Native app for offline emergency and community coordination. Coordination records live on each device. It includes a local mock, a WebSocket hop simulator, and an optional LocalStack-backed append-only cloud ledger; physical BLE and emergency-service connections are not implemented.
 
 ## Existing environment
 
@@ -31,6 +31,26 @@ docker compose up --build
 ```
 
 The nodes form a line (`node-a` ↔ `node-b` ↔ `node-c` ↔ `node-d`) and publish localhost-only ports 8781–8784. Start the app as usual, then on each emulator open **Settings → Transport**, choose **WebSocket node**, enter `ws://10.0.2.2:8781` (use a different port for each emulator), and save. In a browser on the host use `ws://localhost:8781` through `ws://localhost:8784`. A received record shows its simulated hop count in Mesh Monitor. One device/app identity should connect to each node.
+
+Android emulators are not members of the container bridge network; they connect through the host-published ports. Finch may be used to run the relay Compose topology with `finch compose`, but that path is unverified here. LocalStack's current supported setup requires Docker, so use Docker for the ledger profile unless Finch has been smoke-tested with it.
+
+## Optional LocalStack event ledger
+
+The ledger is an eventual, one-way cloud copy. The devices remain authoritative and keep working offline. A record is uploaded only when its originating device has **Settings → Cloud ledger sharing** enabled, and it reaches the gateway node (`node-a`). The gateway writes immutable events to DynamoDB using their message IDs as idempotency keys. If LocalStack is unavailable, the gateway keeps a disk-backed retry queue and retries while it is running. This demo does not yet download ledger events back to devices or provide global conflict resolution.
+
+Copy `.env.example` to `.env` and set `LOCALSTACK_AUTH_TOKEN` from LocalStack. Then start the demo with:
+
+```bash
+MESH_LEDGER_TABLE=relay-ledger docker compose --profile ledger up --build
+```
+
+In the app, enable **Cloud ledger sharing** before creating a new record. The setting is off by default; records already queued before opting in are not uploaded. To inspect the synthetic demo ledger:
+
+```bash
+docker compose exec localstack awslocal dynamodb scan --table-name relay-ledger
+```
+
+LocalStack runs on this machine; it is not a public/global AWS service. The relay ports and LocalStack endpoint bind to localhost. Do not put real emergency or personal data in this unauthenticated demo. For an AWS deployment, put the gateway behind an authenticated backend and use an IAM role; never ship AWS credentials in the app.
 
 For a single local relay node without Docker:
 
@@ -110,6 +130,7 @@ Existing dependencies: Expo SDK 58, React Native, React Native Web, TypeScript, 
 | `src/mesh/interface.ts` | Transport contract, capabilities and event types |
 | `src/mesh/index.ts` | Transport selection, outbox and incoming record application |
 | `src/mesh/transports/` | Mock, WebSocket node client, and explicit native BLE boundary |
+| `simulator/ledger.mjs` | Opt-in DynamoDB writes, idempotency and persistent retry queue |
 | `src/data/demo/scenario.mjs` | Central fictional fixture builder |
 | `scripts/*-demo.mjs` | Seed, clear and single-command startup utilities |
 | `simulator/node.mjs` | Per-node WebSocket forwarding, deduplication, hop limits and receipt routing |
@@ -134,6 +155,6 @@ GPS is optional, bounded for one-shot lookups, and foreground-only for explorati
 
 There is no BLE engine, background rescue alarm, push infrastructure or production synchronization/security protocol. The WebSocket simulator is local development infrastructure only; it is unauthenticated, unencrypted, in-memory and not suitable for production or real emergencies. Offline-first refers to device data and local operations; Expo Web's initial load still needs the development server, and no installable/offline-cached PWA is supplied. Use one active client per browser origin/storage profile; cross-tab merge/locking is not implemented.
 
-The WebSocket routing test is included but **was not run here**: this environment has no Node/npm installation, and its documented Docker context/daemon is unavailable. Lint, typecheck, app builds, demo server, container startup and browser automation were also not run. Runtime, native builds, layout, persistence and hardware behavior remain unverified.
+Simulator tests pass under Node 24, including multi-hop routing, receipts, priority ordering, ledger idempotency and retry-queue recovery. Docker Compose configuration parses, but LocalStack and the Android app have not been run because the Docker daemon is unavailable. Typecheck, lint, app build, browser automation, native builds, layout and hardware behavior remain unverified.
 
 [BUILD_PLAN.md](BUILD_PLAN.md) is the wider product specification; [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) describes the actual frontend, simulator and pending native work.

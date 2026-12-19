@@ -1,6 +1,7 @@
 import { WebSocket, WebSocketServer } from 'ws';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { createDynamoLedger } from './ledger.mjs';
 
 const MAX_PACKET_BYTES = 65536;
 const MAX_HOPS = 8;
@@ -51,6 +52,15 @@ export function prioritizePackets(queue) {
 
 export function createRelayNode({ port: listenPort = port, host: listenHost = host } = {}) {
   const wss = new WebSocketServer({ host: listenHost, port: listenPort, maxPayload: MAX_PACKET_BYTES });
+  const ledger = process.env.MESH_LEDGER_TABLE
+    ? createDynamoLedger({
+      tableName: process.env.MESH_LEDGER_TABLE,
+      endpoint: process.env.MESH_LEDGER_ENDPOINT,
+      queueFile: process.env.MESH_LEDGER_QUEUE_FILE,
+      log: message => console.log(`[${nodeId}] ${message}`),
+    })
+    : undefined;
+  if (ledger) void ledger.start().catch(error => console.error(`[${nodeId}] ledger startup failed:`, error));
   const localClients = new Map();
   const peers = new Map();
   const neighborsByNode = new Map();
@@ -180,6 +190,9 @@ export function createRelayNode({ port: listenPort = port, host: listenHost = ho
       if (oldest) seenAttempts.delete(oldest);
     }
     cacheMessage(message, hopCount, { attemptId, originNodeId, originClientId, previousNodeId });
+    if (ledger && message.cloudSync === true) {
+      void ledger.enqueue(message).catch(error => console.error(`[${nodeId}] ledger queue failed for ${message.id}:`, error));
+    }
     deliverRecordLocally(message, hopCount);
     if (hopCount >= MAX_HOPS) return;
     sendToNeighbors({
@@ -342,6 +355,7 @@ export function createRelayNode({ port: listenPort = port, host: listenHost = ho
       const message = packet.message;
       if (!peer || !isObject(message) || message.type !== 'record' || typeof message.id !== 'string'
         || message.senderId !== peer.id || typeof message.createdAt !== 'number'
+        || (message.cloudSync !== undefined && typeof message.cloudSync !== 'boolean')
         || !isObject(message.payload) || Buffer.byteLength(JSON.stringify(message), 'utf8') > MAX_PACKET_BYTES) {
         send(socket, { type: 'error', code: 'INVALID_RECORD', message: 'Invalid or oversized record envelope.' });
         return;
@@ -459,6 +473,7 @@ export function createRelayNode({ port: listenPort = port, host: listenHost = ho
       for (const socket of neighborsByNode.values()) socket.close();
       for (const socket of localClients.keys()) socket.close();
       await new Promise(resolve => wss.close(resolve));
+      await ledger?.close();
     },
   };
 }

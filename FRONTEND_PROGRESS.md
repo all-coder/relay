@@ -2,11 +2,11 @@
 
 ## 1. Implementation Summary
 
-The existing Expo SDK 58 starter now has a mobile coordination frontend, local workflows, platform persistence, a mock transport and a Docker-backed WebSocket node simulator. Expo Router screens are under `src/app/`; non-route code is outside that directory.
+The existing Expo SDK 58 starter now has a mobile coordination frontend, local workflows, platform persistence, a mock transport, a Docker-backed WebSocket node simulator and an optional LocalStack/DynamoDB event ledger. Expo Router screens are under `src/app/`; non-route code is outside that directory.
 
 The active interface uses `#000000`, `#0A0A0A`, white text, thin borders, system sans/monospace fonts and limited emergency/status colors. Web retains a centred maximum width of 480 px. Scrollable forms, keyboard handling, safe areas, wrapping controls and minimum 48 dp primary button targets address compact phones in source. SVG markers also have a textual selection alternative.
 
-**Evidence:** source review and a focused simulator integration test were added. Runtime execution is still pending because this environment has no Node/npm installation and the documented Docker context/daemon is unavailable. No claim is made about app compilation, device behavior, physical BLE, background operation or actual rescue delivery.
+**Evidence:** simulator unit/integration tests cover two-hop delivery, receipts, priority ordering, opted-in ledger writes and retry-queue recovery. App compilation and LocalStack runtime integration remain unverified. No claim is made about device behavior, physical BLE, background operation or actual rescue delivery.
 
 ## 2. Completed Screens
 
@@ -137,7 +137,7 @@ Subscriptions return `() => void`:
 | `onStatusChanged(callback)` | `MeshStatus` |
 | `onError(callback)` | `{ code, message }` |
 
-`MeshMessage`: stable ID, sender ID, optional recipient ID, type `record`, creation time, optional expiry, urgency priority, optional simulated `hopCount` and a serializable `CoordinationRecord` payload. The record's `ownerId` is distinct from the message's updating `senderId`. Existing record kind/owner cannot change through incoming updates.
+`MeshMessage`: stable ID, sender ID, optional recipient ID, type `record`, creation time, optional expiry, urgency priority, optional simulated `hopCount`, optional per-message `cloudSync` consent and a serializable `CoordinationRecord` payload. The record's `ownerId` is distinct from the message's updating `senderId`. Existing record kind/owner cannot change through incoming updates.
 
 `src/mesh/index.ts` exports:
 
@@ -171,9 +171,11 @@ Physical Android integration needs a development build with the eventual native 
 
 `src/mesh/transports/websocket.ts` implements the shared transport contract with the platform WebSocket API. The endpoint is saved per device in Settings; defaults are `ws://localhost:8787` on web/iOS simulator and `ws://10.0.2.2:8787` on Android emulator. It reconnects with bounded exponential delay, emits direct/indirect peer snapshots, acknowledges record receipts and explicitly reports proximity as unsupported.
 
-`simulator/node.mjs` runs as one independent node per process/container. `docker-compose.yml` creates four nodes in a line and exposes localhost-only ports 8781–8784. Nodes gossip peer presence, forward events to configured neighbors, deduplicate IDs, cap packet size/hops, expire cached messages and forward receipts back to the source device. The device remains the source of truth for its local records/outbox; received events are persisted by the app before the node receipt is sent. The Node service caches messages and pending link frames in memory only, so it is a demo transport, not a durable or secure production mesh.
+`simulator/node.mjs` runs as one independent node per process/container. `docker-compose.yml` creates four nodes in a line and exposes localhost-only ports 8781–8784. Nodes gossip peer presence, forward events to configured neighbors, deduplicate IDs, cap packet size/hops, expire cached messages and forward receipts back to the source device. Devices remain authoritative for local records/outboxes.
 
-The simulator integration test starts three isolated node processes and verifies an event reaches a device two relay hops away and its receipt returns to the origin. It has not been run in this environment.
+When the optional `ledger` Compose profile is enabled, `node-a` acts as the Wi-Fi gateway and writes opted-in events to a LocalStack DynamoDB table. Each event is immutable and keyed by its stable message ID; duplicate writes are idempotent. A per-device setting defaults off, and the gateway has a disk-backed retry queue for LocalStack outages while the container remains running. LocalStack is a local emulator, not a globally reachable service. This iteration uploads events only; it does not pull ledger changes back to devices or implement conflict resolution. The simulator is not a durable or secure production mesh.
+
+The simulator integration test starts three isolated node processes and verifies an event reaches a device two relay hops away and its receipt returns to the origin. This and the focused ledger retry/idempotency tests pass under Node 24.
 
 ## 9. GPS and Location Interfaces
 
@@ -218,7 +220,7 @@ Native notifications use a silent, non-vibrating local channel and a foreground 
 
 `src/store/app.ts` holds a single persisted Zustand snapshot. Related collections remain in one store to avoid duplicated records; selectors and application services access it. `src/mesh/index.ts` has a second, transient store for mesh status and signal. Form drafts, selection, map viewport, signal smoothing and confirmation panels are component state.
 
-Snapshot schema 1 includes identity, preferences, neighbourhoods, landmarks, peers, coordination records with responders/history, network events, outbox messages, seen message IDs, scenario revision and explicit seed session. `src/types/validation.ts` validates restored structure and incoming records. Serialization is ordinary JSON; coordinates and timestamps are plain data.
+Snapshot schema 1 includes identity, preferences (including optional cloud-ledger consent), neighbourhoods, landmarks, peers, coordination records with responders/history, network events, outbox messages, seen message IDs, scenario revision and explicit seed session. `src/types/validation.ts` validates restored structure and incoming records. Serialization is ordinary JSON; coordinates and timestamps are plain data.
 
 `commit(update)` immediately updates visible memory and awaits serialized persistence. `publish()` awaits persistence before broadcasting. Incoming messages are persisted before acknowledgement. Storage failures produce a persistent banner and prevent affected sends rather than claiming durable success. Failed restore does not overwrite the stored value; recover access and reload. In-memory changes made during a storage failure may be lost.
 
@@ -273,7 +275,7 @@ The active app does not download fonts; Space Grotesk and JetBrains Mono were no
 
 - WebSocket hop routing is simulated by independent local Docker nodes; it is not physical BLE or a decentralized radio mesh.
 - BLE scanning, advertising, native GATT transport, screen-off operation and RSSI are not implemented. Selecting BLE preferred uses the configured WebSocket node and identifies that fallback.
-- The simulator has no authentication/encryption, persistent node storage, robust membership service or production conflict policy; no rescue service is contacted.
+- The simulator has no authentication/encryption or robust membership service. Relay routes/caches are in memory; only the opted-in gateway ledger retry queue is persisted. LocalStack is local-only, and no rescue service is contacted.
 - No production authorization, membership, authenticated response, packet framing or synchronization protocol. Local owner controls are frontend workflow guards only.
 - Equal-author/equal-version conflicts are ignored; stronger engine-level conflict semantics and durable deduplication are pending.
 - Pending messages have reconnect/manual retry, not a background retry scheduler. There is no infinite delivery guarantee.
@@ -285,11 +287,11 @@ The active app does not download fonts; Space Grotesk and JetBrains Mono were no
 - Fonts and launcher icon limitations are listed above.
 - Whole-snapshot persistence assumes one active writer per local storage profile. Storage loss, denied access and corrupt snapshots require developer/user recovery; no destructive reset utility was added.
 - Some fixture observations remain intentionally old/unverified; existing demo edits and timestamps are preserved across repeated seeds.
-- No runtime behavior, screen fit, OS permission path, audio playback, haptic output, persistence, native compilation or script execution has been verified.
+- Simulator tests cover relay routing, acknowledgements, priority ordering, consent-gated ledger writes and retry-queue recovery. The LocalStack container, Expo app, UI layout, OS permission path, audio/haptics, native compilation and Finch runtime have not been verified.
 
 ## 15. Pending Implementation
 
-The native BLE module, Android permissions/GATT behavior, packet framing and physical-device tests remain pending. For production, also add authenticated/encrypted transport, durable node queues, robust membership/recovery and agreed terminal conflict rules. Do not treat simulated relay receipts as confirmation of human assistance.
+The native BLE module, Android permissions/GATT behavior, packet framing, ledger downloads/reconciliation and physical-device tests remain pending. For production, also add authenticated/encrypted transport, durable relay queues, robust membership/recovery and agreed terminal conflict rules. Do not treat simulated relay receipts as confirmation of human assistance.
 
 A later authorized verification pass should exercise the web/native UI, type compatibility, lifecycle/disconnection/permission/storage failures, screen-reader access and mobile sizes. Native feedback and background features require physical-device validation. Offline web caching, genuine local map/landmark import, retention, recovery/export and production artwork are separate future work, not implemented placeholders presented as success.
 
@@ -306,6 +308,8 @@ Corrections made during source review:
 - Added synchronous button locks against repeated presses, plus status guards for duplicate lifecycle actions.
 - Serialized transport switching and restricted reconnect flushing to connection transitions; ordinary transmission status updates do not recursively retry forever.
 - Retained outbox records until receipts, avoiding false confirmed delivery and allowing stable-ID retry.
+- Added backward-compatible, default-off cloud-ledger consent to new messages; only the configured gateway copies opted-in records to DynamoDB.
+- Added conditional event-ID writes and a disk-backed gateway retry queue; LocalStack remains an optional local profile with no AWS credentials in the app.
 - Validated restored/incoming structures, matched receipt versions, rejected stale kind/owner changes, and re-acknowledged duplicate/stale incoming messages.
 - Added generation guards to delayed audio seeks, GPS setup, exploration startup and mock scan setup; blur/background/stop releases feedback and watchers.
 - Isolated native SQLite/notifications from web imports, added a foreground notification handler and disabled unwanted recording/background permissions.

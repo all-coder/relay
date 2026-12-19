@@ -59,7 +59,7 @@ export function shutdownMesh(): Promise<void> {
   return transportWork;
 }
 export async function publish(record: CoordinationRecord): Promise<void> {
-  const message: MeshMessage = { id: newId(), senderId: data().identity.id, type: 'record', createdAt: Date.now(), expiresAt: record.expiresAt, priority: record.urgency, payload: record };
+  const message: MeshMessage = { id: newId(), senderId: data().identity.id, type: 'record', createdAt: Date.now(), expiresAt: record.expiresAt, priority: record.urgency, cloudSync: data().preferences.cloudSync === true, payload: record };
   await commit(s => ({ ...s, records: [record, ...s.records.filter(r => r.id !== record.id)], outbox: [...s.outbox.filter(m => m.payload.id !== record.id), message] }));
   await flushOutbox();
 }
@@ -88,7 +88,7 @@ async function receiveAcknowledgement(messageId: string, peerId: string) {
   await log(`${transport === mockTransport ? 'Simulated transport' : 'Transport'} receipt; assistance not confirmed`, [peerId]); vibrateConfirmation();
 }
 export async function receiveMessage(message: MeshMessage) {
-  if (!message || typeof message.id !== 'string' || typeof message.senderId !== 'string' || message.type !== 'record' || !Number.isFinite(message.createdAt) || (message.hopCount !== undefined && (!Number.isInteger(message.hopCount) || message.hopCount < 0 || message.hopCount > 32)) || JSON.stringify(message).length > 65536 || !validRecord(message.payload)) throw new Error('Invalid or oversized incoming record.');
+  if (!message || typeof message.id !== 'string' || typeof message.senderId !== 'string' || message.type !== 'record' || !Number.isFinite(message.createdAt) || (message.hopCount !== undefined && (!Number.isInteger(message.hopCount) || message.hopCount < 0 || message.hopCount > 32)) || (message.cloudSync !== undefined && typeof message.cloudSync !== 'boolean') || JSON.stringify(message).length > 65536 || !validRecord(message.payload)) throw new Error('Invalid or oversized incoming record.');
   if (data().seenMessages.includes(message.id)) { await transport.acknowledge(message.id); return; }
   if (message.expiresAt && message.expiresAt < Date.now()) return;
   const record = message.payload;

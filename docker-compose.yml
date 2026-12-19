@@ -8,9 +8,17 @@ services:
       MESH_HOST: 0.0.0.0
       MESH_PORT: "8787"
       MESH_NEIGHBORS: "ws://node-b:8787"
+      MESH_LEDGER_TABLE: ${MESH_LEDGER_TABLE:-}
+      MESH_LEDGER_ENDPOINT: http://localstack:4566
+      MESH_LEDGER_QUEUE_FILE: /data/pending-ledger.json
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
     ports:
       - "127.0.0.1:8781:8787"
     networks: [relay-mesh]
+    volumes:
+      - relay-ledger-data:/data
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
@@ -78,6 +86,34 @@ services:
     pids_limit: 64
     restart: unless-stopped
 
+  localstack:
+    image: localstack/localstack
+    profiles: [ledger]
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:-}
+      SERVICES: dynamodb
+      PERSISTENCE: "1"
+    ports:
+      - "127.0.0.1:4566:4566"
+    networks: [relay-mesh]
+    volumes:
+      - relay-localstack-data:/var/lib/localstack
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4566/_localstack/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    read_only: false
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 128
+    restart: unless-stopped
+
 networks:
   relay-mesh:
     driver: bridge
+
+volumes:
+  relay-ledger-data:
+  relay-localstack-data:

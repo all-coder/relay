@@ -8,7 +8,7 @@ import { validSnapshot } from '@/types/validation';
 export const demoEnabled = __DEV__ && config.enabled;
 export const newId = () => Crypto.randomUUID();
 export function emptySnapshot(): Snapshot {
-  return { schema: 1, identity: { id: newId(), alias: 'Local device', neighbourhoodId: '', onboarded: false }, preferences: { sound: false, vibration: true, shareLocation: false, notifications: false, lowPower: false, transport: 'mock', relayEndpoint: '' }, records: [], peers: [], landmarks: [], neighbourhoods: [], events: [], outbox: [], seenMessages: [], demoRevision: '', demoSession: '' };
+  return { schema: 1, identity: { id: newId(), alias: 'Local device', neighbourhoodId: '', onboarded: false }, preferences: { sound: false, vibration: true, shareLocation: false, notifications: false, lowPower: false, transport: 'mock', relayEndpoint: '', cloudSync: false }, records: [], peers: [], landmarks: [], neighbourhoods: [], events: [], outbox: [], seenMessages: [], demoRevision: '', demoSession: '' };
 }
 interface AppState { data: Snapshot | null; ready: boolean; storageError: string | null; notice: string | null; replace: (data: Snapshot) => void; notify: (notice: string | null) => void }
 export const useApp = create<AppState>(set => ({ data: null, ready: false, storageError: null, notice: null, replace: data => set({ data }), notify: notice => set({ notice }) }));
