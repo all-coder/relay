@@ -148,7 +148,7 @@ Node scripts cannot access browser IndexedDB or a native app's private database.
 
 Genuine user records and preferences survive cleanup. Local copies of neighbourhoods and landmarks referenced by genuine work are retained to avoid orphaning it. The default committed configuration disables demo data, and production JS ignores demo configuration even if a generated fixture was left enabled. Seeding again preserves existing demo edits; clear and reload before reseeding if you want fresh records.
 
-## Current frontend
+<!-- ## Current frontend
 
 - Four tabs: Home, Map, Activity, Mesh; stack screens for actions, record details, Settings and onboarding.
 - SOS with visible two-second hold progress, confirmation alternative, active banner, local cancellation/resolution, optional beacon and bounded location lookup.
@@ -159,9 +159,9 @@ Genuine user records and preferences survive cleanup. Local copies of neighbourh
 - Identity, neighbourhood, opt-in location and local notifications, sound/vibration and low-power preference.
 - Serialized SQLite/IndexedDB persistence, persisted outbox, version checks, mock receipts, disconnected queuing and manual/reconnect retry.
 
-The interface stays in a centred column of at most 480 px on web, uses black surfaces, system sans/monospace fallbacks, scrollable forms, safe areas and controls of at least 48 dp. Screen fit, screen-reader behavior and device feedback have been reviewed in source only.
+The interface stays in a centred column of at most 480 px on web, uses black surfaces, system sans/monospace fallbacks, scrollable forms, safe areas and controls of at least 48 dp. Screen fit, screen-reader behavior and device feedback have been reviewed in source only. -->
 
-## Stack and source guide
+<!-- ## Stack and source guide
 
 Existing dependencies: Expo SDK 58, React Native, React Native Web, TypeScript, Expo Router, Zustand, Lucide, SVG, and the installed Expo device modules. StyleSheet supplies styling; there is no new UI or persistence dependency.
 
@@ -188,7 +188,7 @@ Existing dependencies: Expo SDK 58, React Native, React Native Web, TypeScript, 
 | `docker-compose.yml` | Four isolated local relay nodes connected as a line |
 | `assets/audio/pulse.wav` | Locally synthesized short PCM tone |
 
-Unused starter components/assets remain outside the active navigation. Native launcher icons/favicon are still the starter assets; no external art or fonts were downloaded.
+Unused starter components/assets remain outside the active navigation. Native launcher icons/favicon are still the starter assets; no external art or fonts were downloaded. -->
 
 ## Mock transport and integration
 
@@ -196,7 +196,7 @@ Mesh's developer controls appear only when demo mode is enabled. Connect/disconn
 
 Application services use `MeshTransport` rather than BLE or socket APIs. `broadcast()` success means local acceptance, not confirmed delivery. WebSocket mode connects to one local simulator node; each node forwards to its configured neighbors with message-ID deduplication, a hop limit, expiry and acknowledgements routed back toward the origin. Devices persist their own records/outbox independently. This is a Docker-backed network simulation, not physical BLE or a decentralized radio mesh.
 
-BLE remains an explicit native integration boundary. **BLE preferred · network fallback** uses WebSocket until a native BLE transport is supplied; the app reports the actual active transport. No BLE scanning, advertising, RSSI or screen-off operation is implemented. Do not put native BLE code in screens. See [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) for the transport contract and limitations.
+<!-- BLE remains an explicit native integration boundary. **BLE preferred · network fallback** uses WebSocket until a native BLE transport is supplied; the app reports the actual active transport. No BLE scanning, advertising, RSSI or screen-off operation is implemented. Do not put native BLE code in screens. See [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) for the transport contract and limitations.
 
 ## Compatibility and limitations
 
@@ -208,4 +208,4 @@ There is no BLE engine, background rescue alarm, push infrastructure or producti
 
 Simulator tests pass under Node 24, including multi-hop routing, receipts, priority ordering, ledger idempotency and retry-queue recovery. The Android debug APK and LocalStack ledger were exercised locally. Lint and typecheck have existing failures involving React lint rules and CSS module declarations. Hardware BLE and production deployment remain unverified.
 
-[BUILD_PLAN.md](BUILD_PLAN.md) is the wider product specification; [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) describes the actual frontend, simulator and pending native work.
+[BUILD_PLAN.md](BUILD_PLAN.md) is the wider product specification; [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) describes the actual frontend, simulator and pending native work. -->
