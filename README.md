@@ -1,6 +1,57 @@
 # RELAY
 
-An Expo / React Native app for offline emergency and community coordination. Coordination records live on each device. It includes a local mock, a WebSocket hop simulator, and an optional LocalStack-backed append-only cloud ledger; physical BLE and emergency-service connections are not implemented.
+**Community coordination when connectivity is limited.**
+
+A winter safety coordination app for people in remote communities. When a skier falls beyond cellular coverage, nearby volunteers need a way to learn about the incident, share supplies and understand changing trail conditions.
+
+RELAY keeps coordination records on each device and routes updates through a transport layer. The intended field architecture uses Bluetooth Low Energy (BLE) between nearby devices. The working emulator demonstration uses WebSocket network ports and four local relay nodes to exercise forwarding and acknowledgements.
+
+## Product decisions
+
+| Need | RELAY experience | Why it matters |
+| --- | --- | --- |
+| Urgent assistance | Hold SOS for two seconds to activate a local alert | The hold reduces accidental activation. An alert can be created before a location fix arrives. |
+| Understand response | Separate transport receipts from offers of assistance | A received message tells the sender a device saw it. An accepted offer tells them someone committed to helping. |
+| Coordinate supplies | Request or offer medical kits, food and water with quantity, urgency and location | Volunteers can prioritize needs and agree on a drop location. Requests progress through acceptance, delivery and resolution. |
+| Assess routes | Report clear, blocked, hazardous or aborted explorations between known landmarks | Other devices can see time-specific observations on their local schematic map. Conditions can change. |
+| Find participants | Display signal strength with optional adaptive sound and vibration | A stronger signal can guide a search without claiming a precise distance or direction. The demo uses synthetic readings. |
+
+The interface prioritizes quick actions, readable status and explicit confirmation for consequential changes. Location sharing, sound and notifications are configurable.
+
+## How it works
+
+```text
+Device A ── Node A ── Node B ── Node C ── Node D ── Device B
+   │                                                   │
+ SQLite                                             SQLite
+              WebSocket demo transport
+
+Gateway Node A ── persistent retry queue ── LocalStack DynamoDB
+                        opt-in test ledger
+```
+
+- **Local first** — Native SQLite and web IndexedDB retain records and pending messages. Devices can create records while disconnected and retry queued transmissions on reconnection.
+- **Transport boundary** — The app uses a `MeshTransport` interface. The WebSocket simulator forwards records across neighbors, limits hops, deduplicates attempts and routes acknowledgements back. Native BLE scanning, advertising and RSSI remain integration work.
+- **Coordination state** — Versioned records carry status, history and responses. Request acceptance and delivery are separate from transport acknowledgement.
+- **Cloud ledger** — The gateway uses the AWS SDK for JavaScript to write opted-in events to DynamoDB. Conditional writes keyed by message ID prevent duplicate entries. A disk-backed queue retries failed writes.
+- **Build tooling** — Amazon Corretto OpenJDK was used with Gradle to build the Android APK. Expo and React Native provide the mobile application layer.
+
+## AWS and the demo boundary
+
+LocalStack emulates DynamoDB locally for the hackathon. The ledger is an optional one-way event copy. The sharing toggle enables test events for upload. Devices remain authoritative and the relay works with the ledger disabled.
+
+The longer-term architecture could synchronize events when a gateway regains internet access, supporting coordination between distant meshes. Downloading events into remote meshes and native BLE transport are planned capabilities. This prototype has no emergency-service dispatch, authenticated production transport or guaranteed background delivery.
+
+## Judge walkthrough
+
+1. Start the relay nodes and app using the instructions below.
+2. Connect two emulators with distinct identities to nodes A and D.
+3. Activate SOS or create a high-priority medical request with a drop location. Open Activity on the receiving device.
+4. Inspect Mesh Monitor for receipts and observe the four-node exchange.
+5. Report a route observation and inspect the second device’s map.
+6. Enable ledger sharing for a test event and inspect the LocalStack DynamoDB table.
+
+See the [demo videos](demo-clips/) for paired device flows and the terminal exchange.
 
 ## Existing environment
 
@@ -149,12 +200,12 @@ BLE remains an explicit native integration boundary. **BLE preferred · network 
 
 ## Compatibility and limitations
 
-Web uses IndexedDB and no native SQLite/notification imports. Browser battery is reported as unavailable rather than displaying a synthetic full battery. Browser notifications have an explicit unavailable fallback. Audio/vibration depend on hardware, browser policy and user gestures. Native uses SQLite and Expo local notifications; permissions and config plugins require an appropriately configured development build. No `ios/` or `android/` project was generated or edited.
+Web uses IndexedDB and no native SQLite/notification imports. Browser battery is reported as unavailable rather than displaying a synthetic full battery. Browser notifications have an explicit unavailable fallback. Audio/vibration depend on hardware, browser policy and user gestures. Native uses SQLite and Expo local notifications; permissions and config plugins require an appropriately configured development build. An Android development build has been generated and tested on emulators.
 
 GPS is optional, bounded for one-shot lookups, and foreground-only for exploration. Demo GPS is explicitly simulated. The map is a schematic, with no basemap, terrain, online tiles, pathfinding or safety guarantees. There is no empty-state landmark editor; exploration needs known landmarks, supplied by the fixture in this phase. Notifications provide local visual alerts, with foreground sound/haptics handled by the feedback service.
 
 There is no BLE engine, background rescue alarm, push infrastructure or production synchronization/security protocol. The WebSocket simulator is local development infrastructure only; it is unauthenticated, unencrypted, in-memory and not suitable for production or real emergencies. Offline-first refers to device data and local operations; Expo Web's initial load still needs the development server, and no installable/offline-cached PWA is supplied. Use one active client per browser origin/storage profile; cross-tab merge/locking is not implemented.
 
-Simulator tests pass under Node 24, including multi-hop routing, receipts, priority ordering, ledger idempotency and retry-queue recovery. Docker Compose configuration parses, but LocalStack and the Android app have not been run because the Docker daemon is unavailable. Typecheck, lint, app build, browser automation, native builds, layout and hardware behavior remain unverified.
+Simulator tests pass under Node 24, including multi-hop routing, receipts, priority ordering, ledger idempotency and retry-queue recovery. The Android debug APK and LocalStack ledger were exercised locally. Lint and typecheck have existing failures involving React lint rules and CSS module declarations. Hardware BLE and production deployment remain unverified.
 
 [BUILD_PLAN.md](BUILD_PLAN.md) is the wider product specification; [FRONTEND_PROGRESS.md](FRONTEND_PROGRESS.md) describes the actual frontend, simulator and pending native work.
